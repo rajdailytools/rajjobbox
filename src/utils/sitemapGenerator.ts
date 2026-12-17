@@ -1,8 +1,8 @@
-import { ARTICLES } from '../data/articles';
-import { CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
-import { EXAMS } from '../data/exams';
-import { TOOLS } from '../data/tools';
+import { ARTICLES } from '../data/articles.ts';
+import { CATEGORIES } from '../data/categories.ts';
+import { COUNTRIES } from '../data/countries.ts';
+import { EXAMS } from '../data/exams.ts';
+import { TOOLS } from '../data/tools.ts';
 
 const BASE_URL = 'https://rajjobbox.online';
 

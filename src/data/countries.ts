@@ -1,4 +1,4 @@
-import { CountryRecord } from '../types/content';
+import type { CountryRecord } from '../types/content.ts';
 
 export const COUNTRIES: CountryRecord[] = [
   {

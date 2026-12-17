@@ -1,4 +1,4 @@
-import { ToolRecord } from '../types/content';
+import type { ToolRecord } from '../types/content.ts';
 
 export const TOOLS: ToolRecord[] = [
   {

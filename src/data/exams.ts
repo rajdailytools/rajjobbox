@@ -1,4 +1,4 @@
-import { ExamRecord } from '../types/content';
+import type { ExamRecord } from '../types/content.ts';
 
 export const EXAMS: ExamRecord[] = [
   {

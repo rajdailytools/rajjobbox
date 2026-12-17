@@ -1,4 +1,4 @@
-import { CategoryRecord } from '../types/content';
+import type { CategoryRecord } from '../types/content.ts';
 
 export const CATEGORIES: CategoryRecord[] = [
   {

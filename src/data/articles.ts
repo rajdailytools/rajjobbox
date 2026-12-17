@@ -1,4 +1,4 @@
-import { ArticleRecord } from '../types/content';
+import type { ArticleRecord } from '../types/content.ts';
 
 /**
  * Initial 4 editorial article slots are intentionally kept as 'draft'

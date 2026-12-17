@@ -3,7 +3,9 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
-import {buildRobotsTxt, buildSitemapXml} from './src/utils/sitemapGenerator';
+import {buildRobotsTxt, buildSitemapXml} from './src/utils/sitemapGenerator.ts';
+
+const ROOT_DIR = import.meta.dirname;
 
 export default defineConfig(() => {
   return {
@@ -20,8 +22,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(ROOT_DIR, 'dist');
+          const srcAssets = path.resolve(ROOT_DIR, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -32,7 +34,7 @@ export default defineConfig(() => {
       {
         name: 'generate-rajjobbox-seo-files',
         buildStart(): void {
-          const publicDir = path.resolve(__dirname, 'public');
+          const publicDir = path.resolve(ROOT_DIR, 'public');
           if (!fs.existsSync(publicDir)) {
             fs.mkdirSync(publicDir, {recursive: true});
           }
@@ -41,7 +43,7 @@ export default defineConfig(() => {
         },
         closeBundle(error?: Error): void {
           if (error) return;
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(ROOT_DIR, 'dist');
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(), 'utf-8');
             fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(), 'utf-8');
@@ -57,7 +59,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(ROOT_DIR, '.'),
       },
     },
     server: {
