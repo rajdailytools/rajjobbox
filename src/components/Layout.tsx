@@ -28,12 +28,14 @@ export function BrandLogo({ darkHeader = false }: { darkHeader?: boolean }) {
 
 export function Layout({
   currentPath,
+  preferredCountry = '',
   onNavigate,
   isDark,
   onToggleTheme,
   children,
 }: {
   currentPath: string;
+  preferredCountry?: string;
   onNavigate: (path: string) => void;
   isDark: boolean;
   onToggleTheme: () => void;
@@ -106,67 +108,33 @@ export function Layout({
                     onClick={(e) => { e.preventDefault(); go('/countries'); }}
                     className="px-3 py-2 rounded-xl text-xs font-bold text-[#243B75] dark:text-[#06B6D4] hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
                   >
-                    All 10 Launch Countries →
+                    All 10 Countries →
                   </a>
                   {countries.map((c) => (
                     <a
                       key={c.slug}
                       href={`/country/${c.slug}`}
                       onClick={(e) => { e.preventDefault(); go(`/country/${c.slug}`); }}
-                      className="px-3 py-1.5 rounded-xl text-sm text-[#172554] dark:text-slate-200 hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
+                      className={`px-3 py-1.5 rounded-xl text-sm hover:bg-[#F4F7FF] dark:hover:bg-slate-800 ${
+                        preferredCountry === c.slug
+                          ? 'font-bold text-[#243B75] dark:text-[#06B6D4]'
+                          : 'text-[#172554] dark:text-slate-200'
+                      }`}
                     >
-                      {c.name}
+                      {c.displayName || c.name}
                     </a>
                   ))}
                 </div>
               )}
             </div>
 
-            {/* Exams & Jobs Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('exams')}
-              onMouseLeave={() => setOpenDropdown(null)}
+            <a
+              href="/categories"
+              onClick={(e) => { e.preventDefault(); go('/categories'); }}
+              className={navLinkCls(currentPath.startsWith('/categor'))}
             >
-              <button
-                type="button"
-                onClick={() => go('/government-exams')}
-                className={`${navLinkCls(
-                  currentPath.startsWith('/government-exams') ||
-                    currentPath.startsWith('/private-jobs') ||
-                    currentPath.startsWith('/category') ||
-                    currentPath.startsWith('/exam')
-                )} inline-flex items-center gap-1 py-2 cursor-pointer`}
-              >
-                <span>Exams &amp; Jobs</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-80" />
-              </button>
-              {openDropdown === 'exams' && (
-                <div className="absolute left-0 top-full w-64 rounded-2xl bg-white dark:bg-[#101B3D] border border-[#DCE4F2] dark:border-slate-700 shadow-xl p-2 space-y-0.5 z-50">
-                  <a
-                    href="/government-exams"
-                    onClick={(e) => { e.preventDefault(); go('/government-exams'); }}
-                    className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#172554] dark:text-slate-100 hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
-                  >
-                    Government Exams
-                  </a>
-                  <a
-                    href="/private-jobs"
-                    onClick={(e) => { e.preventDefault(); go('/private-jobs'); }}
-                    className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#172554] dark:text-slate-100 hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
-                  >
-                    Private Jobs
-                  </a>
-                  <a
-                    href="/categories"
-                    onClick={(e) => { e.preventDefault(); go('/categories'); }}
-                    className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#243B75] dark:text-[#06B6D4] hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
-                  >
-                    All Exam Categories →
-                  </a>
-                </div>
-              )}
-            </div>
+              Categories
+            </a>
 
             <a
               href="/tools"
@@ -176,40 +144,32 @@ export function Layout({
               Tools
             </a>
 
-            {/* Guides & Info Dropdown */}
+            {/* More Dropdown */}
             <div
               className="relative"
-              onMouseEnter={() => setOpenDropdown('guides')}
+              onMouseEnter={() => setOpenDropdown('more')}
               onMouseLeave={() => setOpenDropdown(null)}
             >
               <button
                 type="button"
-                onClick={() => go('/career-guides')}
+                onClick={() => go('/search')}
                 className={`${navLinkCls(
-                  currentPath.startsWith('/articles') ||
-                    currentPath.startsWith('/career-guides') ||
-                    currentPath.startsWith('/about') ||
-                    currentPath.startsWith('/contact')
+                  currentPath === '/search' ||
+                    currentPath === '/about' ||
+                    currentPath === '/contact'
                 )} inline-flex items-center gap-1 py-2 cursor-pointer`}
               >
-                <span>Resources</span>
+                <span>Explore</span>
                 <ChevronDown className="w-3.5 h-3.5 opacity-80" />
               </button>
-              {openDropdown === 'guides' && (
+              {openDropdown === 'more' && (
                 <div className="absolute right-0 top-full w-52 rounded-2xl bg-white dark:bg-[#101B3D] border border-[#DCE4F2] dark:border-slate-700 shadow-xl p-2 space-y-0.5 z-50">
                   <a
-                    href="/articles"
-                    onClick={(e) => { e.preventDefault(); go('/articles'); }}
-                    className="block px-3 py-2 rounded-xl text-sm text-[#172554] dark:text-slate-100 hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
+                    href="/search"
+                    onClick={(e) => { e.preventDefault(); go('/search'); }}
+                    className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#243B75] dark:text-[#06B6D4] hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
                   >
-                    Articles
-                  </a>
-                  <a
-                    href="/career-guides"
-                    onClick={(e) => { e.preventDefault(); go('/career-guides'); }}
-                    className="block px-3 py-2 rounded-xl text-sm text-[#172554] dark:text-slate-100 hover:bg-[#F4F7FF] dark:hover:bg-slate-800"
-                  >
-                    Career Guides
+                    Advanced Tool Search
                   </a>
                   <a
                     href="/about"
@@ -234,7 +194,7 @@ export function Layout({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => go('/search')}
+              onClick={() => go(preferredCountry ? `/search?country=${encodeURIComponent(preferredCountry)}` : '/search')}
               aria-label="Global Search"
               className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-[#06B6D4] transition-colors cursor-pointer"
             >
@@ -265,12 +225,9 @@ export function Layout({
             {[
               { label: 'Home', path: '/' },
               { label: 'Countries (10)', path: '/countries' },
-              { label: 'Government Exams', path: '/government-exams' },
-              { label: 'Private Jobs', path: '/private-jobs' },
-              { label: 'Exam Categories', path: '/categories' },
-              { label: 'Tools (18 Free)', path: '/tools' },
-              { label: 'Articles', path: '/articles' },
-              { label: 'Career Guides', path: '/career-guides' },
+              { label: 'Tool Categories', path: '/categories' },
+              { label: 'All 18 Free Tools', path: '/tools' },
+              { label: 'Advanced Tool Search', path: '/search' },
               { label: 'About Us', path: '/about' },
               { label: 'Contact Us', path: '/contact' },
             ].map((item) => (
@@ -314,7 +271,7 @@ export function Layout({
                 &ldquo;Explore Opportunities. Prepare. Succeed.&rdquo;
               </p>
               <p className="mt-2 text-sm text-[#64748B] dark:text-slate-400 leading-relaxed">
-                A RajToolBox Network Website dedicated to international government examinations, career guidance, and 18 free browser-based preparation tools.
+                A RajToolBox Network Website dedicated to international examination calculators, career utilities, and country-adapted preparation tools.
               </p>
               <div className="mt-4 space-y-2 text-sm">
                 <a
@@ -347,7 +304,7 @@ export function Layout({
                       }}
                       className="hover:text-[#101B3D] dark:hover:text-white transition-colors"
                     >
-                      {c.name}
+                      {c.displayName || c.name}
                     </a>
                   </li>
                 ))}
@@ -360,7 +317,7 @@ export function Layout({
                     }}
                     className="font-semibold text-[#243B75] dark:text-[#06B6D4] hover:underline"
                   >
-                    View All Countries →
+                    View All 10 Countries →
                   </a>
                 </li>
               </ul>
@@ -369,7 +326,7 @@ export function Layout({
             {/* Categories */}
             <div>
               <h3 className="text-xs font-bold tracking-wider uppercase text-[#243B75] dark:text-[#06B6D4]">
-                Exam Categories
+                Tool Categories
               </h3>
               <ul className="mt-3 space-y-2 text-sm text-[#64748B] dark:text-slate-300">
                 {categories.slice(0, 6).map((cat) => (
@@ -444,7 +401,7 @@ export function Layout({
             <div className="flex flex-wrap items-center gap-4">
               <a href="/about" onClick={(e) => { e.preventDefault(); go('/about'); }} className="hover:text-[#101B3D] dark:hover:text-white">About Us</a>
               <a href="/contact" onClick={(e) => { e.preventDefault(); go('/contact'); }} className="hover:text-[#101B3D] dark:hover:text-white">Contact Us</a>
-              <a href="/articles" onClick={(e) => { e.preventDefault(); go('/articles'); }} className="hover:text-[#101B3D] dark:hover:text-white">Articles</a>
+              <a href="/search" onClick={(e) => { e.preventDefault(); go('/search'); }} className="hover:text-[#101B3D] dark:hover:text-white">Tool Search</a>
               <a href="/sitemap.xml" className="hover:text-[#101B3D] dark:hover:text-white">Sitemap</a>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, Bookmark, ChevronDown, ChevronRight, ExternalLink } from 'lucide-react';
-import { CategoryRecord, CountryRecord, ExamRecord, FaqItem, ToolRecord, VerificationTag } from '../types/content';
+import { ArrowRight, Bookmark, Check, ChevronDown, ChevronRight, ExternalLink } from 'lucide-react';
+import { getToolsForCountry } from '../data';
+import { CategoryRecord, CountryRecord, FaqItem, ToolRecord } from '../types/content';
 import { CountryFlag } from './CountryFlag';
 import { IconResolver } from './IconResolver';
 
@@ -14,7 +15,7 @@ export function Breadcrumbs({
   return (
     <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-[#64748B] dark:text-slate-400">
       {items.map((item, idx) => (
-        <React.Fragment key={item.label}>
+        <React.Fragment key={`${item.label}-${idx}`}>
           {idx > 0 && <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" aria-hidden="true" />}
           {item.path ? (
             <a
@@ -74,27 +75,23 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
   );
 }
 
-export function VerificationText({ status }: { status: VerificationTag }) {
-  const cls =
-    status === 'Confirmed'
-      ? 'text-[#16A34A] dark:text-emerald-400'
-      : status === 'Not verified yet'
-      ? 'text-[#DC2626] dark:text-red-400'
-      : 'text-[#243B75] dark:text-[#06B6D4]';
-  return <span className={`text-xs font-semibold ${cls}`}>{status}</span>;
-}
-
 export function ToolCard({
   tool,
+  countrySlug,
   onNavigate,
   bookmarked,
   onToggleBookmark,
 }: {
   tool: ToolRecord;
+  countrySlug?: string;
   onNavigate: (path: string) => void;
   bookmarked: boolean;
   onToggleBookmark: (slug: string) => void;
 }) {
+  const toolHref = countrySlug
+    ? `/tool/${tool.slug}?country=${encodeURIComponent(countrySlug)}`
+    : `/tool/${tool.slug}`;
+
   return (
     <div className="group rounded-2xl border border-[#DCE4F2] dark:border-slate-800 bg-white dark:bg-[#101B3D] p-5 sm:p-6 shadow-xs hover:border-[#243B75]/40 dark:hover:border-[#06B6D4]/50 transition-colors flex flex-col justify-between">
       <div>
@@ -103,7 +100,7 @@ export function ToolCard({
             <IconResolver name={tool.iconName} className="w-5 h-5" />
           </div>
           <div className="flex items-center gap-2 text-xs text-[#64748B] dark:text-slate-400">
-            <span>{tool.category}</span>
+            <span>{tool.toolType}</span>
             <button
               type="button"
               onClick={() => onToggleBookmark(tool.slug)}
@@ -117,12 +114,16 @@ export function ToolCard({
           </div>
         </div>
 
-        <h3 className="mt-4 text-base sm:text-lg font-bold text-[#101B3D] dark:text-white leading-snug">
+        <p className="mt-3.5 text-xs font-medium text-[#243B75] dark:text-[#06B6D4]">
+          {tool.category}
+        </p>
+
+        <h3 className="mt-1 text-base sm:text-lg font-bold text-[#101B3D] dark:text-white leading-snug">
           <a
-            href={`/tool/${tool.slug}`}
+            href={toolHref}
             onClick={(e) => {
               e.preventDefault();
-              onNavigate(`/tool/${tool.slug}`);
+              onNavigate(toolHref);
             }}
             className="hover:text-[#243B75] dark:hover:text-[#06B6D4] transition-colors"
           >
@@ -136,10 +137,10 @@ export function ToolCard({
 
       <div className="mt-5 pt-3.5 border-t border-[#DCE4F2] dark:border-slate-800 flex items-center justify-between gap-3">
         <a
-          href={`/tool/${tool.slug}`}
+          href={toolHref}
           onClick={(e) => {
             e.preventDefault();
-            onNavigate(`/tool/${tool.slug}`);
+            onNavigate(toolHref);
           }}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#243B75] dark:text-[#06B6D4] hover:underline whitespace-nowrap shrink-0"
         >
@@ -211,22 +212,40 @@ export function CategoryCard({
 
 export function CountryCard({
   country,
+  isSelected = false,
   onNavigate,
 }: {
   country: CountryRecord;
+  isSelected?: boolean;
   onNavigate: (path: string) => void;
 }) {
+  const shortName = country.displayName || country.name;
+  const toolCount = getToolsForCountry(country.slug).length;
+
   return (
-    <div className="rounded-2xl border border-[#DCE4F2] dark:border-slate-800 bg-white dark:bg-[#101B3D] p-5 shadow-xs hover:border-[#243B75]/40 dark:hover:border-[#06B6D4]/50 transition-colors flex flex-col justify-between">
+    <div
+      className={`rounded-2xl border bg-white dark:bg-[#101B3D] p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between ${
+        isSelected
+          ? 'border-[#243B75] dark:border-[#06B6D4] ring-1 ring-[#243B75]/30 dark:ring-[#06B6D4]/40'
+          : 'border-[#DCE4F2] dark:border-slate-800 hover:border-[#243B75]/50 dark:hover:border-[#06B6D4]/50'
+      }`}
+    >
       <div>
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2">
           <CountryFlag code={country.code} className="w-9 h-6" />
-          <span className="text-xs text-[#64748B] dark:text-slate-400 font-mono-num">
-            {country.categorySlugs.length} Categories · {country.currencyCode}
-          </span>
+          {isSelected ? (
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#16A34A] dark:text-emerald-400">
+              <Check className="w-3.5 h-3.5" />
+              Selected
+            </span>
+          ) : (
+            <span className="text-[11px] text-[#64748B] dark:text-slate-400 font-mono-num">
+              {toolCount} Tools · {country.currencyCode}
+            </span>
+          )}
         </div>
 
-        <h3 className="mt-3.5 text-base sm:text-lg font-bold text-[#101B3D] dark:text-white">
+        <h3 className="mt-3 text-base sm:text-lg font-bold text-[#101B3D] dark:text-white leading-snug">
           <a
             href={`/country/${country.slug}`}
             onClick={(e) => {
@@ -235,13 +254,13 @@ export function CountryCard({
             }}
             className="hover:text-[#243B75] dark:hover:text-[#06B6D4]"
           >
-            {country.name}
+            {shortName}
           </a>
         </h3>
-        <p className="mt-1 text-xs font-medium text-[#64748B] dark:text-slate-400">
-          {country.region} · {country.officialJobsPortalName}
+        <p className="mt-0.5 text-xs font-medium text-[#64748B] dark:text-slate-400 truncate">
+          {country.name !== shortName ? `${country.name} · ${country.region}` : country.region}
         </p>
-        <p className="mt-2 text-sm text-[#64748B] dark:text-slate-300 line-clamp-2 leading-relaxed">
+        <p className="mt-2 text-xs sm:text-sm text-[#64748B] dark:text-slate-300 line-clamp-2 leading-relaxed">
           {country.overview}
         </p>
       </div>
@@ -253,81 +272,21 @@ export function CountryCard({
             e.preventDefault();
             onNavigate(`/country/${country.slug}`);
           }}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#243B75] dark:text-[#06B6D4] hover:underline whitespace-nowrap"
+          className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#243B75] dark:text-[#06B6D4] hover:underline whitespace-nowrap"
         >
-          <span>Explore {country.name}</span>
-          <ArrowRight className="w-4 h-4" />
+          <span>{shortName} Tools</span>
+          <ArrowRight className="w-3.5 h-3.5" />
         </a>
         <a
           href={country.officialJobsPortalUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Official portal for ${country.name}`}
-          className="text-xs text-[#64748B] hover:text-[#243B75] dark:text-slate-400 dark:hover:text-[#06B6D4] inline-flex items-center gap-1"
+          className="text-[11px] text-[#64748B] hover:text-[#243B75] dark:text-slate-400 dark:hover:text-[#06B6D4] inline-flex items-center gap-1 shrink-0"
         >
-          <span>Official</span>
+          <span>Portal</span>
           <ExternalLink className="w-3 h-3" />
         </a>
-      </div>
-    </div>
-  );
-}
-
-export function ExamCard({
-  exam,
-  countryName,
-  onNavigate,
-}: {
-  exam: ExamRecord;
-  countryName: string;
-  onNavigate: (path: string) => void;
-}) {
-  return (
-    <div className="rounded-2xl border border-[#DCE4F2] dark:border-slate-800 bg-white dark:bg-[#101B3D] p-5 shadow-xs hover:border-[#243B75]/40 dark:hover:border-[#06B6D4]/50 transition-colors flex flex-col justify-between">
-      <div>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-slate-400">
-          <span className="font-semibold text-[#243B75] dark:text-[#06B6D4]">{countryName}</span>
-          <span aria-hidden="true">·</span>
-          <span>{exam.sector}</span>
-          <span aria-hidden="true">·</span>
-          <VerificationText status={exam.importantDates.verification === 'Confirmed' ? 'Confirmed' : 'Not verified yet'} />
-        </div>
-
-        <h3 className="mt-2.5 text-base sm:text-lg font-bold text-[#101B3D] dark:text-white leading-snug">
-          <a
-            href={`/exam/${exam.slug}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(`/exam/${exam.slug}`);
-            }}
-            className="hover:text-[#243B75] dark:hover:text-[#06B6D4]"
-          >
-            {exam.title}
-          </a>
-        </h3>
-        <p className="mt-1 text-xs font-medium text-[#64748B] dark:text-slate-400">
-          {exam.conductingOrganization}
-        </p>
-        <p className="mt-2 text-sm text-[#64748B] dark:text-slate-300 line-clamp-2 leading-relaxed">
-          {exam.overview}
-        </p>
-      </div>
-
-      <div className="mt-4 pt-3 border-t border-[#DCE4F2] dark:border-slate-800 flex items-center justify-between gap-2">
-        <a
-          href={`/exam/${exam.slug}`}
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate(`/exam/${exam.slug}`);
-          }}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#243B75] dark:text-[#06B6D4] hover:underline whitespace-nowrap"
-        >
-          <span>Exam Details</span>
-          <ArrowRight className="w-4 h-4" />
-        </a>
-        <span className="text-xs text-[#64748B] dark:text-slate-400 truncate max-w-[140px]">
-          {exam.qualification}
-        </span>
       </div>
     </div>
   );

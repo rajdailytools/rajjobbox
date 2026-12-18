@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import {
   ErrorBanner,
@@ -300,13 +300,22 @@ export function MarksCalculator() {
 }
 
 /* 9. Grade Calculator */
-export function GradeCalculator() {
-  const [scale, setScale] = useState<'us' | 'uk' | 'in'>('us');
+export function GradeCalculator({
+  defaultScale = 'us',
+}: {
+  defaultScale?: 'us' | 'uk' | 'in';
+}) {
+  const [scale, setScale] = useState<'us' | 'uk' | 'in'>(defaultScale);
   const [currentScore, setCurrentScore] = useState('84');
   const [finalWeight, setFinalWeight] = useState('30');
   const [targetScore, setTargetScore] = useState('90');
   const [error, setError] = useState<string | null>(null);
   const [res, setRes] = useState<{ gradeLabel: string; neededFinal: number } | null>(null);
+
+  useEffect(() => {
+    setScale(defaultScale);
+    setRes(null);
+  }, [defaultScale]);
 
   const mapGrade = (pct: number, s: 'us' | 'uk' | 'in') => {
     if (s === 'us') {
@@ -349,7 +358,7 @@ export function GradeCalculator() {
   };
 
   const reset = () => {
-    setScale('us');
+    setScale(defaultScale);
     setCurrentScore('84');
     setFinalWeight('30');
     setTargetScore('90');
@@ -412,12 +421,25 @@ export function GradeCalculator() {
 }
 
 /* 10. CGPA to Percentage Converter */
-export function CgpaToPercentageConverter() {
-  const [cgpa, setCgpa] = useState('8.4');
-  const [formula, setFormula] = useState<'cbse95' | 'direct10' | 'vtu075' | 'scale4' | 'scale5' | 'custom'>('cbse95');
+export function CgpaToPercentageConverter({
+  defaultFormula = 'cbse95',
+}: {
+  defaultFormula?: 'cbse95' | 'direct10' | 'vtu075' | 'scale4' | 'scale5';
+}) {
+  const initialSample = (f: typeof defaultFormula) =>
+    f === 'scale4' ? '3.6' : f === 'scale5' ? '4.2' : '8.4';
+  const [cgpa, setCgpa] = useState(() => initialSample(defaultFormula));
+  const [formula, setFormula] = useState<'cbse95' | 'direct10' | 'vtu075' | 'scale4' | 'scale5' | 'custom'>(defaultFormula);
   const [customMult, setCustomMult] = useState('9.5');
   const [error, setError] = useState<string | null>(null);
   const [res, setRes] = useState<{ pct: number; note: string } | null>(null);
+
+  useEffect(() => {
+    setFormula(defaultFormula);
+    setCgpa(initialSample(defaultFormula));
+    setRes(null);
+    setError(null);
+  }, [defaultFormula]);
 
   const calculate = () => {
     setError(null);
@@ -459,8 +481,8 @@ export function CgpaToPercentageConverter() {
   };
 
   const reset = () => {
-    setCgpa('8.4');
-    setFormula('cbse95');
+    setCgpa(initialSample(defaultFormula));
+    setFormula(defaultFormula);
     setCustomMult('9.5');
     setError(null);
     setRes(null);
@@ -509,11 +531,21 @@ export function CgpaToPercentageConverter() {
 }
 
 /* 11. Percentage to CGPA Converter */
-export function PercentageToCgpaConverter() {
+export function PercentageToCgpaConverter({
+  defaultFormula = 'div95',
+}: {
+  defaultFormula?: 'div95' | 'div10' | 'scale4' | 'scale5';
+}) {
   const [percentage, setPercentage] = useState('79.8');
-  const [formula, setFormula] = useState<'div95' | 'div10' | 'scale4' | 'scale5'>('div95');
+  const [formula, setFormula] = useState<'div95' | 'div10' | 'scale4' | 'scale5'>(defaultFormula);
   const [error, setError] = useState<string | null>(null);
   const [res, setRes] = useState<{ cgpa: number; scale: string; note: string } | null>(null);
+
+  useEffect(() => {
+    setFormula(defaultFormula);
+    setRes(null);
+    setError(null);
+  }, [defaultFormula]);
 
   const calculate = () => {
     setError(null);
@@ -548,7 +580,7 @@ export function PercentageToCgpaConverter() {
 
   const reset = () => {
     setPercentage('79.8');
-    setFormula('div95');
+    setFormula(defaultFormula);
     setError(null);
     setRes(null);
   };

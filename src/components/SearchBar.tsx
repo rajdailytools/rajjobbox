@@ -1,15 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { buildSearchIndex, SearchResultItem } from '../utils/search';
+import { getCountryBySlug } from '../data';
+import { getAutocompleteSuggestions } from '../utils/search';
+
+const DEFAULT_PLACEHOLDER =
+  'Search job tools, exam calculators, eligibility and career tools...';
 
 export function GlobalSearchBar({
   onNavigate,
   initialQuery = '',
-  placeholder = 'Search countries, exams, categories, or 18 career tools...',
+  preferredCountry = '',
+  placeholder = DEFAULT_PLACEHOLDER,
   compact = false,
 }: {
   onNavigate: (path: string) => void;
   initialQuery?: string;
+  preferredCountry?: string;
   placeholder?: string;
   compact?: boolean;
 }) {
@@ -31,23 +37,21 @@ export function GlobalSearchBar({
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const suggestions: SearchResultItem[] = (() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    const tokens = q.split(/\s+/).filter(Boolean);
-    return buildSearchIndex()
-      .filter((item) => {
-        const hay = `${item.title.toLowerCase()} ${item.subtitle.toLowerCase()} ${item.keywords}`;
-        return tokens.every((t) => hay.includes(t));
-      })
-      .slice(0, 7);
-  })();
+  const suggestions = getAutocompleteSuggestions(query, preferredCountry);
+  const activeCountryObj = preferredCountry ? getCountryBySlug(preferredCountry) : undefined;
+
+  const buildSearchUrl = (qStr: string) => {
+    const params = new URLSearchParams();
+    if (qStr.trim()) params.set('q', qStr.trim());
+    if (preferredCountry) params.set('country', preferredCountry);
+    const qs = params.toString();
+    return qs ? `/search?${qs}` : '/search';
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setOpen(false);
-    const trimmed = query.trim();
-    onNavigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
+    onNavigate(buildSearchUrl(query));
   };
 
   return (
@@ -69,9 +73,14 @@ export function GlobalSearchBar({
           }}
           onFocus={() => setOpen(true)}
           placeholder={placeholder}
-          aria-label="Global Search"
+          aria-label="Search job tools, exam calculators, eligibility and career tools"
           className="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-[#172554] dark:text-white placeholder:text-[#64748B] dark:placeholder:text-slate-400 focus:outline-none"
         />
+        {activeCountryObj && (
+          <span className="hidden sm:inline-block text-xs font-semibold text-[#243B75] dark:text-[#06B6D4] pr-1 whitespace-nowrap shrink-0">
+            {activeCountryObj.displayName || activeCountryObj.name}
+          </span>
+        )}
         {query && (
           <button
             type="button"
@@ -97,7 +106,7 @@ export function GlobalSearchBar({
         <div className="absolute left-0 right-0 top-full mt-2 z-40 rounded-2xl border border-[#DCE4F2] dark:border-slate-700 bg-white dark:bg-[#101B3D] shadow-lg overflow-hidden text-left">
           {suggestions.length === 0 ? (
             <div className="p-4 text-sm text-[#64748B] dark:text-slate-400">
-              No instant matches for &ldquo;{query}&rdquo;. Press Search to browse filters.
+              No matching tools or countries found for &ldquo;{query}&rdquo;. Press Search to adjust filters.
             </div>
           ) : (
             <ul className="divide-y divide-[#DCE4F2] dark:divide-slate-700/70">
@@ -114,8 +123,11 @@ export function GlobalSearchBar({
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#101B3D] dark:text-white truncate">{item.title}</p>
-                      <p className="text-xs text-[#64748B] dark:text-slate-400 truncate">
-                        {item.type} · {item.subtitle}
+                      <p className="text-xs font-medium text-[#243B75] dark:text-[#06B6D4] truncate">
+                        {item.label}
+                      </p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400 truncate mt-0.5">
+                        {item.subtitle}
                       </p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-[#243B75] dark:text-[#06B6D4] shrink-0" />
@@ -127,11 +139,11 @@ export function GlobalSearchBar({
                   type="button"
                   onClick={() => {
                     setOpen(false);
-                    onNavigate(`/search?q=${encodeURIComponent(query.trim())}`);
+                    onNavigate(buildSearchUrl(query));
                   }}
                   className="w-full px-4 py-2.5 text-left text-xs font-semibold text-[#243B75] dark:text-[#06B6D4] hover:underline cursor-pointer"
                 >
-                  View all filtered results for &ldquo;{query}&rdquo; →
+                  Open full filter search for &ldquo;{query}&rdquo; →
                 </button>
               </li>
             </ul>

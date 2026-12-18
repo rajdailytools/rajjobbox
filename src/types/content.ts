@@ -9,6 +9,36 @@ export type VerificationTag =
 
 export type SectorType = 'Government' | 'Private' | 'Academic & Licensing';
 
+export type ToolTypeFilter =
+  | 'Calculators'
+  | 'Converters'
+  | 'Planners'
+  | 'Trackers'
+  | 'Generators'
+  | 'Checkers';
+
+export type ToolCategoryFilter =
+  | 'Government Exams'
+  | 'Competitive Exams'
+  | 'Civil Services'
+  | 'Banking'
+  | 'Defence'
+  | 'Police'
+  | 'Railway'
+  | 'Teaching'
+  | 'University Exams'
+  | 'Private Careers'
+  | 'Salary and Finance'
+  | 'Study Planning';
+
+export type AcademicLevel =
+  | 'School'
+  | 'Undergraduate'
+  | 'Graduate'
+  | 'Postgraduate'
+  | 'Professional'
+  | 'Other';
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -33,11 +63,15 @@ export interface CategoryRecord {
 export interface CountryRecord {
   id: string;
   slug: string;
+  aliases?: string[];
   name: string;
+  displayName?: string;
   code: string;
   region: string;
   currencyCode: string;
   currencySymbol: string;
+  defaultGradeScale: 'us' | 'uk' | 'in';
+  defaultCgpaFormula: 'cbse95' | 'direct10' | 'vtu075' | 'scale4' | 'scale5';
   officialJobsPortalName: string;
   officialJobsPortalUrl: string;
   overview: string;
@@ -93,6 +127,12 @@ export interface ToolRecord {
   slug: string;
   name: string;
   category: 'Examination Planning' | 'Marks & Preparation' | 'Job & Career';
+  searchCategories: ToolCategoryFilter[];
+  toolType: ToolTypeFilter;
+  qualifications: AcademicLevel[];
+  keywords: string[];
+  currencyOrUnitSupport?: string;
+  addedOrder: number;
   shortDescription: string;
   longDescription: string;
   iconName: string;
@@ -101,6 +141,7 @@ export interface ToolRecord {
   faqs: FaqItem[];
   seoTitle: string;
   metaDescription: string;
+  canonicalUrl: string;
   status: PublishStatus;
 }
 

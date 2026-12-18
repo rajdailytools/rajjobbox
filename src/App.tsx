@@ -1,30 +1,21 @@
 import { useEffect, useState } from 'react';
 import {
-  getArticleBySlug,
   getCategoryBySlug,
   getCountryBySlug,
-  getExamBySlug,
   getToolBySlug,
 } from './data';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { CountriesPage, CountryDetailPage } from './pages/CountryPages';
-import { CategoriesPage, CategoryDetailPage, ExamDetailPage } from './pages/ExamAndCategoryPages';
+import { CategoriesPage, CategoryDetailPage } from './pages/ExamAndCategoryPages';
 import { ToolDetailPage, ToolsPage } from './pages/ToolPages';
 import { SearchPage } from './pages/SearchPage';
-import {
-  AboutPage,
-  ArticleDetailPage,
-  ArticlesPage,
-  CareerGuidesPage,
-  ContactPage,
-  GovernmentExamsPage,
-  PrivateJobsPage,
-} from './pages/DirectoryPages';
+import { AboutPage, ContactPage, NotFoundPage } from './pages/DirectoryPages';
 import { applyPageSeo } from './utils/seo';
 
 const THEME_KEY = 'rajjobbox_theme_v1';
 const BOOKMARKS_KEY = 'rajjobbox_tool_bookmarks_v1';
+const PREFERRED_COUNTRY_KEY = 'rajjobbox_preferred_country_v1';
 
 export default function App() {
   const [urlPath, setUrlPath] = useState(() => window.location.pathname + window.location.search);
@@ -41,6 +32,14 @@ export default function App() {
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
+    }
+  });
+  const [preferredCountry, setPreferredCountry] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem(PREFERRED_COUNTRY_KEY) || '';
+      return saved && getCountryBySlug(saved) ? getCountryBySlug(saved)!.slug : '';
+    } catch {
+      return '';
     }
   });
 
@@ -62,6 +61,17 @@ export default function App() {
       // ignore
     }
   }, [bookmarks]);
+
+  const updatePreferredCountry = (slug: string) => {
+    const resolved = slug ? getCountryBySlug(slug)?.slug || '' : '';
+    setPreferredCountry(resolved);
+    try {
+      if (resolved) localStorage.setItem(PREFERRED_COUNTRY_KEY, resolved);
+      else localStorage.removeItem(PREFERRED_COUNTRY_KEY);
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     const onPop = () => setUrlPath(window.location.pathname + window.location.search);
@@ -86,43 +96,47 @@ export default function App() {
   };
 
   const [pathname, searchStr = ''] = urlPath.split('?');
-  const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname || '/';
+  const cleanPath =
+    pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname || '/';
   const params = new URLSearchParams(searchStr);
 
   // Per-page dynamic SEO & JSON-LD
   useEffect(() => {
     if (cleanPath === '/') {
       applyPageSeo({
-        title: 'RajJobBox – Explore Jobs, Exams & Career Opportunities Worldwide',
+        title: 'RajJobBox – International Job, Exam & Career Tools Platform',
         description:
-          'Explore international government and competitive examinations, country-wise recruitment guides, and 18 free career tools on RajJobBox.',
+          'Explore country-specific job and examination calculators, age limit checkers, CGPA converters, study timetables, and salary tools across 10 countries.',
         path: '/',
       });
     } else if (cleanPath === '/countries') {
       applyPageSeo({
-        title: 'Countries – International Exam & Job Portals | RajJobBox',
-        description: 'Browse 10 launch countries with localized examination categories, official recruitment portals, and career calculators.',
+        title: 'Explore Job & Exam Tools by Country | RajJobBox',
+        description:
+          'Browse 10 countries with localized examination calculators, currency defaults, grading scales, and official recruitment portals.',
         path: '/countries',
         breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Countries', path: '/countries' }],
       });
     } else if (cleanPath.startsWith('/country/')) {
-      const slug = cleanPath.replace('/country/', '');
-      const country = getCountryBySlug(slug);
+      const rawSlug = cleanPath.replace('/country/', '');
+      const country = getCountryBySlug(rawSlug);
       applyPageSeo({
-        title: country?.seoTitle || 'Country Overview | RajJobBox',
-        description: country?.metaDescription || 'Country examination and career portal on RajJobBox.',
-        path: cleanPath,
+        title: country?.seoTitle || 'Country Not Found | RajJobBox',
+        description:
+          country?.metaDescription || 'Country examination and career tools hub on RajJobBox.',
+        path: country ? `/country/${country.slug}` : cleanPath,
         faqs: country?.faqs,
         breadcrumbs: [
           { name: 'Home', path: '/' },
           { name: 'Countries', path: '/countries' },
-          { name: country?.name || slug, path: cleanPath },
+          { name: country?.displayName || country?.name || rawSlug, path: country ? `/country/${country.slug}` : cleanPath },
         ],
       });
     } else if (cleanPath === '/categories') {
       applyPageSeo({
-        title: 'Exam & Job Categories Worldwide | RajJobBox',
-        description: 'Browse international examination categories across civil services, public recruitment, healthcare, and private careers.',
+        title: 'Examination & Career Tool Categories | RajJobBox',
+        description:
+          'Browse examination and job tool categories across civil services, public recruitment, university exams, and private careers.',
         path: '/categories',
         breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Categories', path: '/categories' }],
       });
@@ -130,8 +144,8 @@ export default function App() {
       const slug = cleanPath.replace('/category/', '');
       const cat = getCategoryBySlug(slug);
       applyPageSeo({
-        title: cat ? `${cat.name} – International Exams & Jobs | RajJobBox` : 'Category | RajJobBox',
-        description: cat?.shortDescription || 'Examination category on RajJobBox.',
+        title: cat ? `${cat.name} Tools & Countries | RajJobBox` : 'Category Not Found | RajJobBox',
+        description: cat?.shortDescription || 'Tool category on RajJobBox.',
         path: cleanPath,
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -139,23 +153,11 @@ export default function App() {
           { name: cat?.name || slug, path: cleanPath },
         ],
       });
-    } else if (cleanPath.startsWith('/exam/')) {
-      const slug = cleanPath.replace('/exam/', '');
-      const exam = getExamBySlug(slug);
-      applyPageSeo({
-        title: exam?.seoTitle || 'Examination Details | RajJobBox',
-        description: exam?.metaDescription || 'Official examination specification on RajJobBox.',
-        path: cleanPath,
-        faqs: exam?.faqs,
-        breadcrumbs: [
-          { name: 'Home', path: '/' },
-          { name: exam?.title || slug, path: cleanPath },
-        ],
-      });
     } else if (cleanPath === '/tools') {
       applyPageSeo({
         title: '18 Free Examination & Career Tools | RajJobBox',
-        description: 'Free browser-based calculators for age limits, negative marking, CGPA conversion, study schedules, salary, and job tracking.',
+        description:
+          'Free browser-based calculators for age limits, negative marking, CGPA conversion, study schedules, salary, and job tracking.',
         path: '/tools',
         breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }],
       });
@@ -163,7 +165,7 @@ export default function App() {
       const slug = cleanPath.replace('/tool/', '');
       const tool = getToolBySlug(slug);
       applyPageSeo({
-        title: tool?.seoTitle || 'Career Tool | RajJobBox',
+        title: tool?.seoTitle || 'Tool Not Found | RajJobBox',
         description: tool?.metaDescription || 'Interactive career and exam tool on RajJobBox.',
         path: cleanPath,
         schemaType: 'WebApplication',
@@ -177,72 +179,61 @@ export default function App() {
       });
     } else if (cleanPath === '/search') {
       applyPageSeo({
-        title: 'Global Search – Exams, Countries & Tools | RajJobBox',
-        description: 'Search and filter international examinations, countries, categories, and career tools on RajJobBox.',
+        title: 'Search Job, Exam & Career Tools | RajJobBox',
+        description:
+          'Search and filter international job and examination calculators by country, category, tool type, and academic level.',
         path: '/search',
-      });
-    } else if (cleanPath === '/government-exams') {
-      applyPageSeo({
-        title: 'Government & Civil Service Examinations | RajJobBox',
-        description: 'Explore verified government recruitment and civil service examinations worldwide on RajJobBox.',
-        path: '/government-exams',
-      });
-    } else if (cleanPath === '/private-jobs') {
-      applyPageSeo({
-        title: 'Private Sector Recruitment & Career Tools | RajJobBox',
-        description: 'Salary calculators, resume checklists, and job tracking tools for private-sector careers worldwide.',
-        path: '/private-jobs',
-      });
-    } else if (cleanPath === '/articles') {
-      applyPageSeo({
-        title: 'Career & Examination Articles | RajJobBox',
-        description: 'Editorial briefings and international examination preparation articles on RajJobBox.',
-        path: '/articles',
-      });
-    } else if (cleanPath.startsWith('/article/')) {
-      const slug = cleanPath.replace('/article/', '');
-      const art = getArticleBySlug(slug);
-      applyPageSeo({
-        title: art?.seoTitle || 'Article | RajJobBox',
-        description: art?.metaDescription || 'RajJobBox article.',
-        path: cleanPath,
-        faqs: art?.faqs,
-      });
-    } else if (cleanPath === '/career-guides') {
-      applyPageSeo({
-        title: 'Career & Preparation Guides | RajJobBox',
-        description: 'Step-by-step international exam and job preparation workflow on RajJobBox.',
-        path: '/career-guides',
       });
     } else if (cleanPath === '/about') {
       applyPageSeo({
         title: 'About RajJobBox – RajToolBox Network | Raj Singh Sengar',
-        description: 'Learn about RajJobBox, founded by Raj Singh Sengar as part of the RajToolBox Network.',
+        description:
+          'Learn about RajJobBox, founded by Raj Singh Sengar as part of the RajToolBox Network.',
         path: '/about',
       });
     } else if (cleanPath === '/contact') {
       applyPageSeo({
         title: 'Contact Us | RajJobBox',
-        description: 'Contact RajJobBox for official examination link updates, country requests, or tool feedback.',
+        description:
+          'Contact RajJobBox for tool suggestions, country requests, or calculation feedback.',
         path: '/contact',
+      });
+    } else {
+      applyPageSeo({
+        title: 'Page Not Found | RajJobBox',
+        description: 'The requested page could not be found on RajJobBox.',
+        path: cleanPath,
       });
     }
   }, [cleanPath]);
 
-  let content = (
-    <HomePage
-      onNavigate={navigate}
-      bookmarks={bookmarks}
-      onToggleBookmark={toggleBookmark}
-    />
-  );
+  let content: React.ReactNode;
 
-  if (cleanPath === '/countries') {
-    content = <CountriesPage onNavigate={navigate} />;
+  if (cleanPath === '/') {
+    content = (
+      <HomePage
+        preferredCountry={preferredCountry}
+        onChangePreferredCountry={updatePreferredCountry}
+        onNavigate={navigate}
+        bookmarks={bookmarks}
+        onToggleBookmark={toggleBookmark}
+      />
+    );
+  } else if (cleanPath === '/countries') {
+    content = (
+      <CountriesPage
+        preferredCountry={preferredCountry}
+        onChangePreferredCountry={updatePreferredCountry}
+        onNavigate={navigate}
+      />
+    );
   } else if (cleanPath.startsWith('/country/')) {
+    const rawSlug = cleanPath.replace('/country/', '');
     content = (
       <CountryDetailPage
-        slug={cleanPath.replace('/country/', '')}
+        slug={rawSlug}
+        preferredCountry={preferredCountry}
+        onChangePreferredCountry={updatePreferredCountry}
         onNavigate={navigate}
         bookmarks={bookmarks}
         onToggleBookmark={toggleBookmark}
@@ -251,19 +242,19 @@ export default function App() {
   } else if (cleanPath === '/categories') {
     content = <CategoriesPage onNavigate={navigate} />;
   } else if (cleanPath.startsWith('/category/')) {
-    content = <CategoryDetailPage slug={cleanPath.replace('/category/', '')} onNavigate={navigate} />;
-  } else if (cleanPath.startsWith('/exam/')) {
     content = (
-      <ExamDetailPage
-        slug={cleanPath.replace('/exam/', '')}
-        onNavigate={navigate}
+      <CategoryDetailPage
+        slug={cleanPath.replace('/category/', '')}
+        preferredCountry={preferredCountry}
         bookmarks={bookmarks}
         onToggleBookmark={toggleBookmark}
+        onNavigate={navigate}
       />
     );
   } else if (cleanPath === '/tools') {
     content = (
       <ToolsPage
+        preferredCountry={preferredCountry}
         onNavigate={navigate}
         bookmarks={bookmarks}
         onToggleBookmark={toggleBookmark}
@@ -273,6 +264,8 @@ export default function App() {
     content = (
       <ToolDetailPage
         slug={cleanPath.replace('/tool/', '')}
+        initialCountrySlug={params.get('country') || ''}
+        preferredCountry={preferredCountry}
         onNavigate={navigate}
         bookmarks={bookmarks}
         onToggleBookmark={toggleBookmark}
@@ -284,42 +277,28 @@ export default function App() {
         key={urlPath}
         initialQuery={params.get('q') || ''}
         initialCountry={params.get('country') || ''}
-        initialType={params.get('type') || 'All'}
-        onNavigate={navigate}
-      />
-    );
-  } else if (cleanPath === '/government-exams') {
-    content = <GovernmentExamsPage onNavigate={navigate} />;
-  } else if (cleanPath === '/private-jobs') {
-    content = (
-      <PrivateJobsPage
-        onNavigate={navigate}
+        initialCategory={params.get('category') || ''}
+        initialToolType={params.get('type') || 'All Tools'}
+        initialQualification={params.get('level') || ''}
+        preferredCountry={preferredCountry}
+        onChangePreferredCountry={updatePreferredCountry}
         bookmarks={bookmarks}
         onToggleBookmark={toggleBookmark}
-      />
-    );
-  } else if (cleanPath === '/articles') {
-    content = <ArticlesPage onNavigate={navigate} />;
-  } else if (cleanPath.startsWith('/article/')) {
-    content = (
-      <ArticleDetailPage
-        slug={cleanPath.replace('/article/', '')}
         onNavigate={navigate}
-        bookmarks={bookmarks}
-        onToggleBookmark={toggleBookmark}
       />
     );
-  } else if (cleanPath === '/career-guides') {
-    content = <CareerGuidesPage onNavigate={navigate} />;
   } else if (cleanPath === '/about') {
     content = <AboutPage onNavigate={navigate} />;
   } else if (cleanPath === '/contact') {
     content = <ContactPage onNavigate={navigate} />;
+  } else {
+    content = <NotFoundPage onNavigate={navigate} />;
   }
 
   return (
     <Layout
       currentPath={cleanPath}
+      preferredCountry={preferredCountry}
       onNavigate={navigate}
       isDark={isDark}
       onToggleTheme={() => setIsDark((d) => !d)}

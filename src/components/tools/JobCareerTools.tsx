@@ -10,8 +10,8 @@ import {
 } from './ToolPrimitives';
 
 /* 13. Salary Calculator */
-export function SalaryCalculator() {
-  const [currency, setCurrency] = useState('USD');
+export function SalaryCalculator({ defaultCurrency = 'USD' }: { defaultCurrency?: string }) {
+  const [currency, setCurrency] = useState(defaultCurrency);
   const [payBasis, setPayBasis] = useState<'annual' | 'monthly'>('annual');
   const [baseAmount, setBaseAmount] = useState('72000');
   const [bonusAnnual, setBonusAnnual] = useState('4000');
@@ -27,6 +27,11 @@ export function SalaryCalculator() {
     monthlyNet: number;
     weeklyNet: number;
   } | null>(null);
+
+  useEffect(() => {
+    setCurrency(defaultCurrency);
+    setRes(null);
+  }, [defaultCurrency]);
 
   const calculate = () => {
     setError(null);
@@ -58,7 +63,7 @@ export function SalaryCalculator() {
   };
 
   const reset = () => {
-    setCurrency('USD');
+    setCurrency(defaultCurrency);
     setPayBasis('annual');
     setBaseAmount('72000');
     setBonusAnnual('4000');
@@ -148,8 +153,8 @@ export function SalaryCalculator() {
 }
 
 /* 14. Hourly to Monthly Salary Converter */
-export function HourlyToMonthlySalaryConverter() {
-  const [currency, setCurrency] = useState('USD');
+export function HourlyToMonthlySalaryConverter({ defaultCurrency = 'USD' }: { defaultCurrency?: string }) {
+  const [currency, setCurrency] = useState(defaultCurrency);
   const [hourlyRate, setHourlyRate] = useState('28');
   const [hoursPerWeek, setHoursPerWeek] = useState('40');
   const [weeksPerYear, setWeeksPerYear] = useState('52');
@@ -164,6 +169,11 @@ export function HourlyToMonthlySalaryConverter() {
     monthly: number;
     annual: number;
   } | null>(null);
+
+  useEffect(() => {
+    setCurrency(defaultCurrency);
+    setRes(null);
+  }, [defaultCurrency]);
 
   const calculate = () => {
     setError(null);
@@ -189,7 +199,7 @@ export function HourlyToMonthlySalaryConverter() {
   };
 
   const reset = () => {
-    setCurrency('USD');
+    setCurrency(defaultCurrency);
     setHourlyRate('28');
     setHoursPerWeek('40');
     setWeeksPerYear('52');
@@ -547,7 +557,7 @@ interface JobEntry {
 
 const TRACKER_KEY = 'rajjobbox_application_tracker_v1';
 
-export function JobApplicationTracker() {
+export function JobApplicationTracker({ defaultCountryName = 'India' }: { defaultCountryName?: string }) {
   const [entries, setEntries] = useState<JobEntry[]>(() => {
     try {
       const saved = localStorage.getItem(TRACKER_KEY);
@@ -558,13 +568,17 @@ export function JobApplicationTracker() {
   });
   const [role, setRole] = useState('');
   const [org, setOrg] = useState('');
-  const [country, setCountry] = useState('India');
+  const [country, setCountry] = useState(defaultCountryName);
   const [sector, setSector] = useState<'Government' | 'Private'>('Government');
   const [status, setStatus] = useState<JobEntry['status']>('Applied');
   const [deadline, setDeadline] = useState('');
   const [portalUrl, setPortalUrl] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('All');
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setCountry(defaultCountryName);
+  }, [defaultCountryName]);
 
   useEffect(() => {
     try {

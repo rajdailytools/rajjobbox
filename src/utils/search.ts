@@ -1,153 +1,238 @@
 import {
-  getPublishedArticles,
+  getCountryBySlug,
   getPublishedCategories,
   getPublishedCountries,
-  getPublishedExams,
   getPublishedTools,
 } from '../data';
-import { SectorType } from '../types/content';
+import { AcademicLevel, ToolCategoryFilter, ToolRecord, ToolTypeFilter } from '../types/content';
 
-export type SearchResultType = 'Country' | 'Examination' | 'Category' | 'Tool' | 'Article';
+export type SearchResultType = 'Tool' | 'Country' | 'Category';
+export type SortOrder = 'relevant' | 'recent' | 'alpha';
 
-export interface SearchResultItem {
+export interface SearchSuggestionItem {
   id: string;
   type: SearchResultType;
   title: string;
   subtitle: string;
+  label: string;
   url: string;
-  countrySlug?: string;
-  categorySlug?: string;
-  sector?: SectorType;
-  qualification?: string;
-  examType?: string;
-  publishedYear?: number;
-  keywords: string;
+  score: number;
 }
 
-export interface SearchFilters {
+export interface ToolSearchFilters {
   query: string;
   countrySlug: string;
-  categorySlug: string;
-  sector: string;
+  category: string;
+  toolType: string;
   qualification: string;
-  examType: string;
-  contentType: string;
-  year: string;
+  sortBy: SortOrder;
 }
 
-export function buildSearchIndex(): SearchResultItem[] {
+export const TOOL_TYPE_OPTIONS: ('All Tools' | ToolTypeFilter)[] = [
+  'All Tools',
+  'Calculators',
+  'Converters',
+  'Planners',
+  'Trackers',
+  'Generators',
+  'Checkers',
+];
+
+export const ACADEMIC_LEVEL_OPTIONS: AcademicLevel[] = [
+  'School',
+  'Undergraduate',
+  'Graduate',
+  'Postgraduate',
+  'Professional',
+  'Other',
+];
+
+export const SEARCH_CATEGORY_ORDER: ToolCategoryFilter[] = [
+  'Government Exams',
+  'Competitive Exams',
+  'Civil Services',
+  'Banking',
+  'Defence',
+  'Police',
+  'Railway',
+  'Teaching',
+  'University Exams',
+  'Private Careers',
+  'Salary and Finance',
+  'Study Planning',
+];
+
+export function getAvailableSearchCategories(): ToolCategoryFilter[] {
+  const tools = getPublishedTools();
+  const present = new Set<ToolCategoryFilter>();
+  for (const t of tools) {
+    for (const c of t.searchCategories) present.add(c);
+  }
+  return SEARCH_CATEGORY_ORDER.filter((c) => present.has(c));
+}
+
+function getCountryKeywordsForTool(tool: ToolRecord): string {
+  const countries = getPublishedCountries();
+  const matched =
+    tool.countryRelevantSlugs === 'all'
+      ? countries
+      : countries.filter((c) => tool.countryRelevantSlugs.includes(c.slug));
+
+  return matched
+    .map((c) => `${c.name} ${c.displayName || ''} ${c.slug} ${c.code} ${c.currencyCode}`)
+    .join(' ')
+    .toLowerCase();
+}
+
+function scoreToolMatch(tool: ToolRecord, tokens: string[], preferredCountrySlug?: string): number {
+  if (tokens.length === 0) {
+    let base = tool.popular ? 10 : 5;
+    if (
+      preferredCountrySlug &&
+      (tool.countryRelevantSlugs === 'all' || tool.countryRelevantSlugs.includes(preferredCountrySlug))
+    ) {
+      base += 4;
+    }
+    return base;
+  }
+
+  const nameLower = tool.name.toLowerCase();
+  const descLower = `${tool.shortDescription} ${tool.longDescription}`.toLowerCase();
+  const catLower = `${tool.category} ${tool.searchCategories.join(' ')} ${tool.toolType}`.toLowerCase();
+  const kwLower = `${tool.keywords.join(' ')} ${tool.qualifications.join(' ')} ${tool.currencyOrUnitSupport || ''}`.toLowerCase();
+  const countryLower = getCountryKeywordsForTool(tool);
+
+  const hay = `${nameLower} ${descLower} ${catLower} ${kwLower} ${countryLower}`;
+  if (!tokens.every((tok) => hay.includes(tok))) return -1;
+
+  let score = 0;
+  for (const tok of tokens) {
+    if (nameLower === tok) score += 40;
+    else if (nameLower.startsWith(tok)) score += 25;
+    else if (nameLower.includes(tok)) score += 18;
+    if (catLower.includes(tok)) score += 10;
+    if (kwLower.includes(tok)) score += 8;
+    if (descLower.includes(tok)) score += 5;
+    if (countryLower.includes(tok)) score += 4;
+  }
+
+  if (tool.popular) score += 3;
+  if (
+    preferredCountrySlug &&
+    (tool.countryRelevantSlugs === 'all' || tool.countryRelevantSlugs.includes(preferredCountrySlug))
+  ) {
+    score += 6;
+  }
+  return score;
+}
+
+export function searchTools(
+  filters: ToolSearchFilters,
+  preferredCountrySlug?: string
+): ToolRecord[] {
+  const tools = getPublishedTools();
+  const resolvedCountry = filters.countrySlug ? getCountryBySlug(filters.countrySlug)?.slug || filters.countrySlug : '';
+  const q = filters.query.trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  const matched: { tool: ToolRecord; score: number }[] = [];
+
+  for (const tool of tools) {
+    if (resolvedCountry) {
+      const supportsCountry =
+        tool.countryRelevantSlugs === 'all' || tool.countryRelevantSlugs.includes(resolvedCountry);
+      if (!supportsCountry) continue;
+    }
+
+    if (filters.category && !tool.searchCategories.includes(filters.category as ToolCategoryFilter)) {
+      continue;
+    }
+
+    if (filters.toolType && filters.toolType !== 'All Tools' && filters.toolType !== 'All') {
+      if (tool.toolType !== filters.toolType) continue;
+    }
+
+    if (filters.qualification && filters.qualification !== 'All Levels') {
+      if (!tool.qualifications.includes(filters.qualification as AcademicLevel)) continue;
+    }
+
+    const score = scoreToolMatch(tool, tokens, resolvedCountry || preferredCountrySlug);
+    if (score < 0) continue;
+
+    matched.push({ tool, score });
+  }
+
+  if (filters.sortBy === 'alpha') {
+    matched.sort((a, b) => a.tool.name.localeCompare(b.tool.name));
+  } else if (filters.sortBy === 'recent') {
+    matched.sort((a, b) => b.tool.addedOrder - a.tool.addedOrder);
+  } else {
+    matched.sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name));
+  }
+
+  return matched.map((m) => m.tool);
+}
+
+export function getAutocompleteSuggestions(
+  query: string,
+  preferredCountrySlug?: string
+): SearchSuggestionItem[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const tokens = q.split(/\s+/).filter(Boolean);
   const countries = getPublishedCountries();
   const categories = getPublishedCategories();
-  const exams = getPublishedExams();
   const tools = getPublishedTools();
-  const articles = getPublishedArticles();
+  const results: SearchSuggestionItem[] = [];
 
-  const items: SearchResultItem[] = [];
+  for (const tool of tools) {
+    const score = scoreToolMatch(tool, tokens, preferredCountrySlug);
+    if (score < 0) continue;
+    const countryScope =
+      tool.countryRelevantSlugs === 'all'
+        ? 'Global (10 Countries)'
+        : `${tool.countryRelevantSlugs.length} Countries`;
+    results.push({
+      id: tool.id,
+      type: 'Tool',
+      title: tool.name,
+      subtitle: tool.shortDescription,
+      label: `${tool.toolType} · ${tool.searchCategories[0] || tool.category} · ${countryScope}`,
+      url: preferredCountrySlug
+        ? `/tool/${tool.slug}?country=${encodeURIComponent(preferredCountrySlug)}`
+        : `/tool/${tool.slug}`,
+      score: score + 10,
+    });
+  }
 
   for (const c of countries) {
-    items.push({
+    const hay = `${c.name} ${c.displayName || ''} ${c.slug} ${c.code} ${c.region} ${c.currencyCode} ${c.overview}`.toLowerCase();
+    if (!tokens.every((t) => hay.includes(t))) continue;
+    results.push({
       id: c.id,
       type: 'Country',
-      title: c.name,
-      subtitle: `${c.region} · ${c.officialJobsPortalName}`,
+      title: `${c.displayName || c.name} — Job & Exam Tools`,
+      subtitle: `${c.region} · ${c.currencyCode} defaults`,
+      label: `Country Hub · ${c.name}`,
       url: `/country/${c.slug}`,
-      countrySlug: c.slug,
-      keywords: `${c.name} ${c.code} ${c.region} ${c.officialJobsPortalName} ${c.overview} ${c.popularQualifications.join(' ')}`.toLowerCase(),
+      score: c.name.toLowerCase().startsWith(q) ? 55 : 22,
     });
   }
 
   for (const cat of categories) {
-    items.push({
+    const hay = `${cat.name} ${cat.shortDescription} ${cat.sector}`.toLowerCase();
+    if (!tokens.every((t) => hay.includes(t))) continue;
+    results.push({
       id: cat.id,
       type: 'Category',
       title: cat.name,
-      subtitle: `${cat.sector} · ${cat.shortDescription}`,
+      subtitle: cat.shortDescription,
+      label: `Category · ${cat.sector}`,
       url: `/category/${cat.slug}`,
-      categorySlug: cat.slug,
-      sector: cat.sector,
-      keywords: `${cat.name} ${cat.shortDescription} ${cat.sector}`.toLowerCase(),
+      score: cat.name.toLowerCase().startsWith(q) ? 40 : 14,
     });
   }
 
-  for (const ex of exams) {
-    const countryName = countries.find((c) => c.slug === ex.countrySlug)?.name || '';
-    items.push({
-      id: ex.id,
-      type: 'Examination',
-      title: ex.title,
-      subtitle: `${countryName} · ${ex.conductingOrganization}`,
-      url: `/exam/${ex.slug}`,
-      countrySlug: ex.countrySlug,
-      categorySlug: ex.categorySlug,
-      sector: ex.sector,
-      qualification: ex.qualification,
-      examType: ex.examType,
-      publishedYear: ex.publishedYear,
-      keywords: `${ex.title} ${ex.shortName} ${countryName} ${ex.conductingOrganization} ${ex.qualification} ${ex.examType} ${ex.overview}`.toLowerCase(),
-    });
-  }
-
-  for (const t of tools) {
-    items.push({
-      id: t.id,
-      type: 'Tool',
-      title: t.name,
-      subtitle: `${t.category} · ${t.shortDescription}`,
-      url: `/tool/${t.slug}`,
-      keywords: `${t.name} ${t.category} ${t.shortDescription} ${t.longDescription}`.toLowerCase(),
-    });
-  }
-
-  for (const a of articles) {
-    const countryName = countries.find((c) => c.slug === a.countrySlug)?.name || '';
-    items.push({
-      id: a.id,
-      type: 'Article',
-      title: a.title,
-      subtitle: `${countryName} · ${a.introduction}`,
-      url: `/article/${a.slug}`,
-      countrySlug: a.countrySlug,
-      categorySlug: a.categorySlug,
-      publishedYear: a.publishedAt ? new Date(a.publishedAt).getFullYear() : undefined,
-      keywords: `${a.title} ${a.introduction} ${countryName}`.toLowerCase(),
-    });
-  }
-
-  return items;
-}
-
-export function executeSearch(filters: SearchFilters): SearchResultItem[] {
-  const index = buildSearchIndex();
-  const q = filters.query.trim().toLowerCase();
-  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-
-  return index.filter((item) => {
-    if (tokens.length > 0) {
-      const hay = `${item.title.toLowerCase()} ${item.subtitle.toLowerCase()} ${item.keywords}`;
-      if (!tokens.every((tok) => hay.includes(tok))) return false;
-    }
-    if (filters.contentType && filters.contentType !== 'All' && item.type !== filters.contentType) {
-      return false;
-    }
-    if (filters.countrySlug && item.countrySlug !== filters.countrySlug) {
-      return false;
-    }
-    if (filters.categorySlug && item.categorySlug !== filters.categorySlug) {
-      return false;
-    }
-    if (filters.sector && item.sector !== filters.sector) {
-      return false;
-    }
-    if (filters.qualification) {
-      const qVal = (item.qualification || '').toLowerCase();
-      if (!qVal.includes(filters.qualification.toLowerCase())) return false;
-    }
-    if (filters.examType && item.examType !== filters.examType) {
-      return false;
-    }
-    if (filters.year && String(item.publishedYear || '') !== filters.year) {
-      return false;
-    }
-    return true;
-  });
+  results.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+  return results.slice(0, 8);
 }

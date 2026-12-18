@@ -6,12 +6,17 @@ export const TOOLS: ToolRecord[] = [
     slug: 'exam-age-limit-calculator',
     name: 'Exam Age Limit Calculator',
     category: 'Examination Planning',
+    searchCategories: ['Government Exams', 'Competitive Exams', 'Civil Services', 'Banking', 'Defence', 'Police', 'Railway', 'Teaching'],
+    toolType: 'Calculators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
+    keywords: ['age limit', 'cut off date', 'dob', 'age relaxation', 'upsc', 'ssc', 'government exam age'],
+    addedOrder: 18,
     shortDescription: 'Calculate exact age on the official exam cut-off date including custom category or service relaxations.',
     longDescription:
       'Check whether your exact age in years, months, and days meets an examination’s official minimum and maximum age rules on its notified reference date.',
     iconName: 'CalendarCheck',
     popular: true,
-    countryRelevantSlugs: 'all',
+    countryRelevantSlugs: ['india', 'france', 'japan', 'usa', 'uk', 'canada', 'australia'],
     faqs: [
       {
         question: 'How does the Exam Age Limit Calculator handle age relaxation?',
@@ -20,6 +25,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Exam Age Limit Calculator – Check Cut-off Date Eligibility | RajJobBox',
     metaDescription: 'Calculate exact age on any competitive exam cut-off date with custom min/max age limits and relaxation support.',
+    canonicalUrl: 'https://rajjobbox.online/tool/exam-age-limit-calculator',
     status: 'published',
   },
   {
@@ -27,6 +33,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'exam-eligibility-checker',
     name: 'Exam Eligibility Checker',
     category: 'Examination Planning',
+    searchCategories: ['Government Exams', 'Competitive Exams', 'Civil Services', 'Banking', 'Defence', 'Police', 'Railway', 'Teaching', 'University Exams'],
+    toolType: 'Checkers',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
+    keywords: ['eligibility', 'qualification check', 'attempt limit', 'official criteria', 'exam criteria'],
+    addedOrder: 17,
     shortDescription: 'Compare your qualifications, age, marks, and attempts against the official exam notification criteria.',
     longDescription:
       'Enter the official notification requirements alongside your personal credentials to evaluate criterion-by-criterion eligibility with zero assumptions.',
@@ -41,6 +52,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Exam Eligibility Checker – Verify Official Requirements | RajJobBox',
     metaDescription: 'Check exam eligibility transparently by comparing age, education, minimum score, and attempt limits against official criteria.',
+    canonicalUrl: 'https://rajjobbox.online/tool/exam-eligibility-checker',
     status: 'published',
   },
   {
@@ -48,6 +60,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'exam-countdown-calculator',
     name: 'Exam Countdown Calculator',
     category: 'Examination Planning',
+    searchCategories: ['Government Exams', 'Competitive Exams', 'University Exams', 'Study Planning'],
+    toolType: 'Calculators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
+    keywords: ['countdown', 'days left', 'exam date', 'deadline timer', 'weeks remaining'],
+    addedOrder: 16,
     shortDescription: 'Track exact days, weeks, months, and study hours remaining until your examination date.',
     longDescription:
       'Compute the precise time remaining before your upcoming exam or application deadline, complete with weekly milestone intervals.',
@@ -62,6 +79,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Exam Countdown Calculator – Days & Weeks Left | RajJobBox',
     metaDescription: 'Calculate exact days, weeks, and hours left until your examination date or application deadline.',
+    canonicalUrl: 'https://rajjobbox.online/tool/exam-countdown-calculator',
     status: 'published',
   },
   {
@@ -69,6 +87,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'study-time-calculator',
     name: 'Study Time Calculator',
     category: 'Examination Planning',
+    searchCategories: ['Study Planning', 'Competitive Exams', 'University Exams'],
+    toolType: 'Calculators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
+    keywords: ['study hours', 'syllabus hours', 'revision', 'daily pacing', 'prep time'],
+    addedOrder: 15,
     shortDescription: 'Estimate required daily and weekly study hours to complete your syllabus before exam day.',
     longDescription:
       'Balance total syllabus hours against remaining days and rest days to see whether your study plan is comfortable, intensive, or needs adjustment.',
@@ -83,6 +106,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Study Time Calculator – Syllabus Hours & Daily Pacing | RajJobBox',
     metaDescription: 'Calculate daily and weekly study hours required to finish your syllabus on time with rest days included.',
+    canonicalUrl: 'https://rajjobbox.online/tool/study-time-calculator',
     status: 'published',
   },
   {
@@ -90,6 +114,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'study-timetable-generator',
     name: 'Study Timetable Generator',
     category: 'Examination Planning',
+    searchCategories: ['Study Planning', 'Competitive Exams', 'University Exams', 'Government Exams'],
+    toolType: 'Generators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
+    keywords: ['timetable', 'weekly schedule', 'study blocks', 'subject weights', 'routine'],
+    addedOrder: 14,
     shortDescription: 'Generate a balanced weekly study schedule distributed across weighted exam subjects.',
     longDescription:
       'Add your subjects with priority weights, daily available hours, and focus/break durations to create an actionable weekly study timetable.',
@@ -104,6 +133,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Study Timetable Generator – Weekly Exam Schedule Builder | RajJobBox',
     metaDescription: 'Build a structured weekly study timetable with weighted subjects, focus blocks, and break intervals.',
+    canonicalUrl: 'https://rajjobbox.online/tool/study-timetable-generator',
     status: 'published',
   },
   {
@@ -111,6 +141,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'daily-study-planner',
     name: 'Daily Study Planner',
     category: 'Examination Planning',
+    searchCategories: ['Study Planning', 'Competitive Exams', 'University Exams'],
+    toolType: 'Planners',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
+    keywords: ['daily planner', 'study tasks', 'todo', 'study log', 'progress'],
+    addedOrder: 13,
     shortDescription: 'Plan, prioritize, and track daily study tasks locally in your browser with automatic saving.',
     longDescription:
       'Organize daily study targets by subject, duration, and priority, and track completion percentage right inside your browser.',
@@ -125,6 +160,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Daily Study Planner – Track Exam Study Tasks | RajJobBox',
     metaDescription: 'Free browser-based daily study planner to organize subjects, target minutes, and completion progress.',
+    canonicalUrl: 'https://rajjobbox.online/tool/daily-study-planner',
     status: 'published',
   },
   {
@@ -132,6 +168,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'exam-percentage-calculator',
     name: 'Exam Percentage Calculator',
     category: 'Marks & Preparation',
+    searchCategories: ['University Exams', 'Competitive Exams', 'Government Exams', 'Study Planning'],
+    toolType: 'Calculators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate'],
+    keywords: ['percentage', 'marks percentage', 'marksheet', 'division', 'score percent'],
+    addedOrder: 12,
     shortDescription: 'Compute overall percentage from single totals or multi-subject score sheets with step-by-step math.',
     longDescription:
       'Quickly calculate exact exam percentages either from total marks obtained or across an unlimited list of individual subjects.',
@@ -146,6 +187,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Exam Percentage Calculator – Single & Multi-Subject | RajJobBox',
     metaDescription: 'Calculate exact exam percentages for single totals or multi-subject mark sheets with step-by-step formulas.',
+    canonicalUrl: 'https://rajjobbox.online/tool/exam-percentage-calculator',
     status: 'published',
   },
   {
@@ -153,6 +195,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'marks-calculator',
     name: 'Marks Calculator',
     category: 'Marks & Preparation',
+    searchCategories: ['Competitive Exams', 'Government Exams', 'Civil Services', 'University Exams'],
+    toolType: 'Calculators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate'],
+    keywords: ['marks', 'composite score', 'written interview weight', 'stage score'],
+    addedOrder: 11,
     shortDescription: 'Compute composite exam scores, section totals, and marks needed to reach your target.',
     longDescription:
       'Combine weighted written and interview/practical scores or find out exactly how many marks you need in your remaining papers.',
@@ -167,6 +214,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Marks Calculator – Weighted & Target Score Tool | RajJobBox',
     metaDescription: 'Calculate raw, weighted composite, and target exam marks accurately for competitive assessments.',
+    canonicalUrl: 'https://rajjobbox.online/tool/marks-calculator',
     status: 'published',
   },
   {
@@ -174,6 +222,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'grade-calculator',
     name: 'Grade Calculator',
     category: 'Marks & Preparation',
+    searchCategories: ['University Exams', 'Study Planning'],
+    toolType: 'Calculators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate'],
+    keywords: ['grade', 'letter grade', 'uk honours', 'final exam score', 'coursework'],
+    addedOrder: 10,
     shortDescription: 'Calculate weighted course grades and required final exam scores across international scales.',
     longDescription:
       'Supports weighted assignments/exams plus US Letter, UK Honours, and 10-point grading mappings along with final-score target calculation.',
@@ -188,6 +241,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Grade Calculator – Weighted & Final Exam Target | RajJobBox',
     metaDescription: 'Compute weighted grades across international grading systems and find the score needed on your final exam.',
+    canonicalUrl: 'https://rajjobbox.online/tool/grade-calculator',
     status: 'published',
   },
   {
@@ -195,12 +249,17 @@ export const TOOLS: ToolRecord[] = [
     slug: 'cgpa-to-percentage-converter',
     name: 'CGPA to Percentage Converter',
     category: 'Marks & Preparation',
+    searchCategories: ['University Exams', 'Government Exams', 'Private Careers'],
+    toolType: 'Converters',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate'],
+    keywords: ['cgpa', 'gpa', 'percentage', 'cbse 9.5', 'transcript conversion'],
+    addedOrder: 9,
     shortDescription: 'Convert 10.0, 5.0, or 4.0 CGPA to percentage using standard institutional formulas or custom rules.',
     longDescription:
       'Supports CBSE 9.5 multiplier, direct ×10, engineering offset `(CGPA − 0.75) × 10`, 4.0-scale conversion, and custom formula multipliers.',
     iconName: 'ArrowRightLeft',
     popular: true,
-    countryRelevantSlugs: ['india', 'united-states', 'canada', 'singapore'],
+    countryRelevantSlugs: ['india', 'usa', 'canada', 'singapore', 'australia', 'uae'],
     faqs: [
       {
         question: 'Why are multiple CGPA conversion formulas offered?',
@@ -209,6 +268,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'CGPA to Percentage Converter (10.0, 5.0, 4.0 Scales) | RajJobBox',
     metaDescription: 'Convert CGPA to percentage using 9.5, ×10, offset, or custom institutional formulas accurately.',
+    canonicalUrl: 'https://rajjobbox.online/tool/cgpa-to-percentage-converter',
     status: 'published',
   },
   {
@@ -216,12 +276,17 @@ export const TOOLS: ToolRecord[] = [
     slug: 'percentage-to-cgpa-converter',
     name: 'Percentage to CGPA Converter',
     category: 'Marks & Preparation',
+    searchCategories: ['University Exams', 'Study Planning'],
+    toolType: 'Converters',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate'],
+    keywords: ['percentage to cgpa', 'gpa converter', '4.0 scale', '10.0 scale'],
+    addedOrder: 8,
     shortDescription: 'Convert percentage marks into 10.0, 5.0, or 4.0 CGPA equivalents transparently.',
     longDescription:
       'Reverse-convert exam percentages to CGPA across common university scales with clear formula steps.',
     iconName: 'RefreshCw',
     popular: false,
-    countryRelevantSlugs: ['india', 'united-states', 'canada', 'singapore'],
+    countryRelevantSlugs: ['india', 'usa', 'canada', 'singapore', 'australia', 'uae'],
     faqs: [
       {
         question: 'Is Percentage to CGPA exact for foreign applications?',
@@ -230,6 +295,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Percentage to CGPA Converter – 10, 5 & 4 Scales | RajJobBox',
     metaDescription: 'Convert percentage marks to CGPA on 10.0, 5.0, or 4.0 scales with transparent formula explanations.',
+    canonicalUrl: 'https://rajjobbox.online/tool/percentage-to-cgpa-converter',
     status: 'published',
   },
   {
@@ -237,12 +303,17 @@ export const TOOLS: ToolRecord[] = [
     slug: 'negative-marking-calculator',
     name: 'Negative Marking Calculator',
     category: 'Marks & Preparation',
+    searchCategories: ['Competitive Exams', 'Government Exams', 'Civil Services', 'Banking', 'Defence', 'Police', 'Railway', 'Teaching'],
+    toolType: 'Calculators',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate'],
+    keywords: ['negative marking', '1/3 penalty', '1/4 penalty', 'accuracy', 'net score', 'mock test'],
+    addedOrder: 7,
     shortDescription: 'Compute net exam score, deduction penalty, and accuracy for 1/3, 1/4, 1/2, or custom negative marking.',
     longDescription:
-      'Essential for UPSC, SSC, banking, and aptitude tests with negative marking. Inspect positive marks, deducted marks, net score, and accuracy rate.',
+      'Essential for competitive and aptitude tests with negative marking. Inspect positive marks, deducted marks, net score, and accuracy rate.',
     iconName: 'MinusCircle',
     popular: true,
-    countryRelevantSlugs: ['india', 'france', 'japan'],
+    countryRelevantSlugs: ['india', 'france', 'japan', 'australia', 'uk'],
     faqs: [
       {
         question: 'Can I enter custom negative mark penalties?',
@@ -251,6 +322,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Negative Marking Calculator – Net Exam Score & Accuracy | RajJobBox',
     metaDescription: 'Calculate net competitive exam score after negative marking penalties (1/4, 1/3, 1/2, or custom).',
+    canonicalUrl: 'https://rajjobbox.online/tool/negative-marking-calculator',
     status: 'published',
   },
   {
@@ -258,7 +330,13 @@ export const TOOLS: ToolRecord[] = [
     slug: 'salary-calculator',
     name: 'Salary Calculator',
     category: 'Job & Career',
-    shortDescription: 'Calculate gross and net take-home pay across 9 international currencies with custom deduction inputs.',
+    searchCategories: ['Salary and Finance', 'Private Careers', 'Government Exams'],
+    toolType: 'Calculators',
+    qualifications: ['Undergraduate', 'Graduate', 'Postgraduate', 'Professional', 'Other'],
+    keywords: ['salary', 'take home pay', 'net salary', 'ctc', 'inr', 'usd', 'gbp', 'aed', 'eur', 'sgd', 'jpy'],
+    currencyOrUnitSupport: 'INR, USD, GBP, CAD, AUD, EUR, JPY, AED, SGD',
+    addedOrder: 6,
+    shortDescription: 'Calculate gross and net take-home pay across 10 country currencies with custom deduction inputs.',
     longDescription:
       'Convert between annual and monthly pay in INR, USD, GBP, CAD, AUD, EUR, JPY, AED, or SGD while factoring in allowances, taxes, and retirement contributions.',
     iconName: 'Wallet',
@@ -271,7 +349,8 @@ export const TOOLS: ToolRecord[] = [
       },
     ],
     seoTitle: 'International Salary Calculator – Gross & Take-Home Pay | RajJobBox',
-    metaDescription: 'Calculate annual, monthly, weekly, and hourly take-home salary across 9 country currencies.',
+    metaDescription: 'Calculate annual, monthly, weekly, and hourly take-home salary across 10 countries and 9 currencies.',
+    canonicalUrl: 'https://rajjobbox.online/tool/salary-calculator',
     status: 'published',
   },
   {
@@ -279,12 +358,18 @@ export const TOOLS: ToolRecord[] = [
     slug: 'hourly-to-monthly-salary-converter',
     name: 'Hourly to Monthly Salary Converter',
     category: 'Job & Career',
+    searchCategories: ['Salary and Finance', 'Private Careers'],
+    toolType: 'Converters',
+    qualifications: ['School', 'Undergraduate', 'Graduate', 'Professional', 'Other'],
+    keywords: ['hourly wage', 'monthly salary', 'annual pay', 'overtime', 'contract rate'],
+    currencyOrUnitSupport: 'INR, USD, GBP, CAD, AUD, EUR, JPY, AED, SGD',
+    addedOrder: 5,
     shortDescription: 'Convert hourly wages with optional overtime into daily, weekly, bi-weekly, monthly, and annual pay.',
     longDescription:
       'Ideal for international hourly roles, contract engagements, and part-time or full-time job offer comparisons across currencies.',
     iconName: 'Banknote',
     popular: false,
-    countryRelevantSlugs: ['united-states', 'united-kingdom', 'canada', 'australia', 'germany', 'singapore'],
+    countryRelevantSlugs: ['usa', 'uk', 'canada', 'australia', 'germany', 'france', 'singapore', 'japan', 'uae'],
     faqs: [
       {
         question: 'How is monthly salary calculated from hourly pay?',
@@ -293,6 +378,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Hourly to Monthly Salary Converter – Multi-Currency | RajJobBox',
     metaDescription: 'Convert hourly wage to monthly, bi-weekly, weekly, and annual salary with overtime support.',
+    canonicalUrl: 'https://rajjobbox.online/tool/hourly-to-monthly-salary-converter',
     status: 'published',
   },
   {
@@ -300,6 +386,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'work-experience-calculator',
     name: 'Work Experience Calculator',
     category: 'Job & Career',
+    searchCategories: ['Private Careers', 'Government Exams', 'Civil Services'],
+    toolType: 'Calculators',
+    qualifications: ['Graduate', 'Postgraduate', 'Professional', 'Other'],
+    keywords: ['work experience', 'tenure', 'years months days', 'overlapping jobs', 'resume dates'],
+    addedOrder: 4,
     shortDescription: 'Calculate exact cumulative work experience across multiple roles in years, months, and days.',
     longDescription:
       'Add multiple job tenures, automatically merge overlapping intervals if desired, and export a formatted experience summary for job applications.',
@@ -314,6 +405,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Work Experience Calculator – Exact Years, Months & Days | RajJobBox',
     metaDescription: 'Calculate total work experience across multiple jobs with overlap handling for resumes and official forms.',
+    canonicalUrl: 'https://rajjobbox.online/tool/work-experience-calculator',
     status: 'published',
   },
   {
@@ -321,6 +413,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'notice-period-calculator',
     name: 'Notice Period Calculator',
     category: 'Job & Career',
+    searchCategories: ['Private Careers', 'Salary and Finance'],
+    toolType: 'Calculators',
+    qualifications: ['Graduate', 'Postgraduate', 'Professional', 'Other'],
+    keywords: ['notice period', 'last working day', 'resignation', 'leave offset', 'lwd'],
+    addedOrder: 3,
     shortDescription: 'Determine your exact last working day from resignation date, notice duration, and leave offsets.',
     longDescription:
       'Supports notice periods in days, weeks, or months, calculates calendar vs weekday counts, and accounts for optional employer-approved leave offsets.',
@@ -335,6 +432,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Notice Period Calculator – Find Your Last Working Day | RajJobBox',
     metaDescription: 'Calculate your exact last working day from your resignation date and notice period in days, weeks, or months.',
+    canonicalUrl: 'https://rajjobbox.online/tool/notice-period-calculator',
     status: 'published',
   },
   {
@@ -342,6 +440,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'job-application-tracker',
     name: 'Job Application Tracker',
     category: 'Job & Career',
+    searchCategories: ['Private Careers', 'Government Exams', 'Competitive Exams'],
+    toolType: 'Trackers',
+    qualifications: ['Undergraduate', 'Graduate', 'Postgraduate', 'Professional', 'Other'],
+    keywords: ['job tracker', 'application log', 'csv export', 'interview stages', 'deadlines'],
+    addedOrder: 2,
     shortDescription: 'Organize government exam applications and private-sector job submissions locally in your browser.',
     longDescription:
       'Log roles, organizations, countries, sectors, deadlines, statuses, and official links with instant filtering and CSV export.',
@@ -356,6 +459,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Job Application Tracker – Exam & Career Submission Log | RajJobBox',
     metaDescription: 'Track government exam forms and private-sector job applications privately in your browser with CSV export.',
+    canonicalUrl: 'https://rajjobbox.online/tool/job-application-tracker',
     status: 'published',
   },
   {
@@ -363,6 +467,11 @@ export const TOOLS: ToolRecord[] = [
     slug: 'resume-score-checklist',
     name: 'Resume Score Checklist',
     category: 'Job & Career',
+    searchCategories: ['Private Careers'],
+    toolType: 'Checkers',
+    qualifications: ['Undergraduate', 'Graduate', 'Postgraduate', 'Professional', 'Other'],
+    keywords: ['resume checklist', 'cv audit', 'resume score', 'international cv'],
+    addedOrder: 1,
     shortDescription: 'Evaluate your resume against transparent international formatting, clarity, and impact criteria.',
     longDescription:
       'A transparent, checklist-based self-audit covering structure, quantified achievements, role alignment, and international application standards.',
@@ -377,6 +486,7 @@ export const TOOLS: ToolRecord[] = [
     ],
     seoTitle: 'Resume Score Checklist – Transparent CV Self-Audit | RajJobBox',
     metaDescription: 'Audit your resume with a transparent checklist for international job and public-sector applications.',
+    canonicalUrl: 'https://rajjobbox.online/tool/resume-score-checklist',
     status: 'published',
   },
 ];

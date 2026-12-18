@@ -1,35 +1,19 @@
-import { ARTICLES } from './articles';
-import { CATEGORIES } from './categories';
-import { COUNTRIES } from './countries';
-import { EXAMS } from './exams';
-import { TOOLS } from './tools';
+import { CATEGORIES } from './categories.ts';
+import { COUNTRIES } from './countries.ts';
+import { TOOLS } from './tools.ts';
 
 export const getPublishedCountries = () => COUNTRIES.filter((c) => c.status === 'published');
 export const getPublishedCategories = () => CATEGORIES.filter((c) => c.status === 'published');
-export const getPublishedExams = () => EXAMS.filter((e) => e.status === 'published');
 export const getPublishedTools = () => TOOLS.filter((t) => t.status === 'published');
-export const getPublishedArticles = () => ARTICLES.filter((a) => a.status === 'published');
 
 export const getCountryBySlug = (slug: string) =>
-  getPublishedCountries().find((c) => c.slug === slug);
+  getPublishedCountries().find((c) => c.slug === slug || c.aliases?.includes(slug));
 
 export const getCategoryBySlug = (slug: string) =>
   getPublishedCategories().find((c) => c.slug === slug);
 
-export const getExamBySlug = (slug: string) =>
-  getPublishedExams().find((e) => e.slug === slug);
-
 export const getToolBySlug = (slug: string) =>
   getPublishedTools().find((t) => t.slug === slug);
-
-export const getArticleBySlug = (slug: string) =>
-  getPublishedArticles().find((a) => a.slug === slug);
-
-export const getExamsByCountry = (countrySlug: string) =>
-  getPublishedExams().filter((e) => e.countrySlug === countrySlug);
-
-export const getExamsByCategory = (categorySlug: string) =>
-  getPublishedExams().filter((e) => e.categorySlug === categorySlug);
 
 export const getCategoriesForCountry = (countrySlug: string) => {
   const country = getCountryBySlug(countrySlug);
@@ -46,14 +30,20 @@ export const getCountriesForCategory = (categorySlug: string) =>
 export const getToolsForCountry = (countrySlug: string) => {
   const published = getPublishedTools();
   const country = getCountryBySlug(countrySlug);
-  if (!country) return published.slice(0, 6);
-  const prioritized = country.recommendedToolSlugs
-    .map((slug) => published.find((t) => t.slug === slug))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t));
-  const others = published.filter(
+  if (!country) return [];
+
+  const relevant = published.filter(
     (t) =>
-      !country.recommendedToolSlugs.includes(t.slug) &&
-      (t.countryRelevantSlugs === 'all' || t.countryRelevantSlugs.includes(countrySlug))
+      t.countryRelevantSlugs === 'all' ||
+      t.countryRelevantSlugs.includes(country.slug)
   );
+
+  // Order recommended tools first, then remaining relevant tools
+  const recSet = new Set(country.recommendedToolSlugs);
+  const prioritized = country.recommendedToolSlugs
+    .map((slug) => relevant.find((t) => t.slug === slug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const others = relevant.filter((t) => !recSet.has(t.slug));
+
   return [...prioritized, ...others];
 };

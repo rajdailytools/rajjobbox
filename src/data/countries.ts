@@ -9,12 +9,14 @@ export const COUNTRIES: CountryRecord[] = [
     region: 'South Asia',
     currencyCode: 'INR',
     currencySymbol: '₹',
+    defaultGradeScale: 'in',
+    defaultCgpaFormula: 'cbse95',
     officialJobsPortalName: 'National Career Service (NCS)',
     officialJobsPortalUrl: 'https://www.ncs.gov.in',
     overview:
-      'India conducts large-scale national and state-level competitive examinations for civil services, public-sector banking, railways, defence commissions, teaching eligibility, and higher-education admissions.',
+      'Calculators, planners, and score converters tailored for Indian competitive examinations, public-sector applications, university CGPA transcripts, and INR compensation planning.',
     systemNotes:
-      'Examinations are administered by independent constitutional and statutory bodies including UPSC, SSC, IBPS, RRB, and NTA. Age limits and attempt counts often vary by official reservation category and notification cycle.',
+      'Supports INR (₹) currency, customizable age limits and relaxation inputs, negative marking deductions, and 10-point CGPA-to-percentage formulas.',
     categorySlugs: [
       'civil-services',
       'government-jobs',
@@ -23,11 +25,10 @@ export const COUNTRIES: CountryRecord[] = [
       'defence-and-military',
       'teaching-and-education',
       'engineering-entrance-exams',
-      'healthcare-and-medical',
       'university-entrance-exams',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['10th / Secondary', '12th / Higher Secondary', 'Bachelor Degree', 'Engineering / Technical', 'Postgraduate'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'exam-age-limit-calculator',
       'negative-marking-calculator',
@@ -36,35 +37,39 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'Where should candidates verify official Indian government exam notifications?',
+        question: 'Which currency and grading defaults apply on the India tools page?',
         answer:
-          'Always verify dates, eligibility, fees, and vacancies directly on the official conducting body portal such as upsc.gov.in, ssc.gov.in, ibps.in, or the Employment News / NCS portal.',
+          'Salary tools pre-select INR (₹) and CGPA converters default to the 10-point scale (including 9.5×, ×10, and custom formulas), all adjustable manually.',
       },
       {
-        question: 'Do all Indian competitive exams follow the same negative marking rule?',
+        question: 'Do the eligibility and age calculators assume Indian exam rules?',
         answer:
-          'No. Penalties vary by examination and stage (for example, 1/3rd or 1/4th mark deduction, or zero negative marking in select tests). Use our Negative Marking Calculator with the official scheme values.',
+          'No. You enter the exact official cut-off date, age bounds, and relaxation years from the official notification you are applying for.',
       },
     ],
-    seoTitle: 'India – Government Exams, Jobs & Recruitment | RajJobBox',
+    seoTitle: 'Job and Exam Calculators in India | RajJobBox',
     metaDescription:
-      'Explore Indian civil services, SSC, banking, railway, defence, and engineering entrance examinations with official portal links and preparation tools.',
+      'Use free Indian job and exam calculators: age limit, negative marking, CGPA to percentage, eligibility checker, study planner, and INR salary tools.',
     status: 'published',
   },
   {
     id: 'us',
-    slug: 'united-states',
+    slug: 'usa',
+    aliases: ['united-states'],
     name: 'United States',
+    displayName: 'USA',
     code: 'US',
     region: 'North America',
     currencyCode: 'USD',
     currencySymbol: '$',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'USAJOBS (U.S. Office of Personnel Management)',
     officialJobsPortalUrl: 'https://www.usajobs.gov',
     overview:
-      'Federal and state careers in the United States rely primarily on merit-based job announcements via USAJOBS alongside specialized assessments for Foreign Service, law enforcement, medical licensure, and CPA certification.',
+      'Career, compensation, and academic tools configured for United States federal hiring, licensing preparation, hourly-to-annual wage conversions, and 4.0 GPA scales.',
     systemNotes:
-      'Unlike centralized civil service entry exams, most U.S. federal roles evaluate structured federal resumes, specialized experience, and occupational assessments, while regulated professions require national board exams.',
+      'Includes USD ($) defaults, hourly-to-monthly/annual pay period conversions, US letter grade mapping (A–F), and work experience verification.',
     categorySlugs: [
       'government-jobs',
       'administrative-services',
@@ -75,7 +80,7 @@ export const COUNTRIES: CountryRecord[] = [
       'university-entrance-exams',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['High School Diploma', 'Associate Degree', 'Bachelor Degree', 'Master / Doctoral', 'Professional License'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'hourly-to-monthly-salary-converter',
       'salary-calculator',
@@ -84,35 +89,34 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'Does the United States use a single national exam for all federal jobs?',
+        question: 'Which salary and GPA defaults are available for USA?',
         answer:
-          'No. Most federal civil service positions are posted individually on USAJOBS.gov and evaluated against GS-grade qualifications, though roles like the Foreign Service Officer Test (FSOT) have dedicated exams.',
-      },
-      {
-        question: 'How are U.S. professional licenses managed?',
-        answer:
-          'Credentials such as the USMLE (medicine) and Uniform CPA Exam (accounting) follow national examination standards overseen by state licensing boards.',
+          'Compensation tools support USD ($) with hourly, weekly, bi-weekly, monthly, and annual pay views, while academic calculators support 4.0 GPA and US A–F letter scales.',
       },
     ],
-    seoTitle: 'United States – Federal Jobs, Exams & Licensing | RajJobBox',
+    seoTitle: 'Career and Examination Tools in USA | RajJobBox',
     metaDescription:
-      'Navigate U.S. federal hiring via USAJOBS, Foreign Service assessments, medical and CPA licensing exams, and career calculators on RajJobBox.',
+      'Free USA career and exam tools including USD salary and hourly converters, work experience calculator, 4.0 GPA tools, and resume checklist.',
     status: 'published',
   },
   {
     id: 'gb',
-    slug: 'united-kingdom',
+    slug: 'uk',
+    aliases: ['united-kingdom'],
     name: 'United Kingdom',
+    displayName: 'UK',
     code: 'UK',
     region: 'Europe',
     currencyCode: 'GBP',
     currencySymbol: '£',
+    defaultGradeScale: 'uk',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'Civil Service Jobs UK',
     officialJobsPortalUrl: 'https://www.civilservicejobs.service.gov.uk',
     overview:
-      'United Kingdom public sector hiring centers on the Civil Service Success Profiles framework, Fast Stream graduate pathways, NHS clinical recruitment, and accredited policing entry routes.',
+      'Job and examination preparation tools tailored for United Kingdom Civil Service, NHS, university degree classifications, GBP salary estimates, and notice period calculations.',
     systemNotes:
-      'Recruitment typically combines online situational judgement tests, numerical/verbal reasoning assessments, and competency-based assessment centres rather than single academic entrance exams.',
+      'Supports GBP (£) compensation planning, UK Honours degree classification mapping (1st, 2:1, 2:2, 3rd), and customizable notice period timelines.',
     categorySlugs: [
       'civil-services',
       'public-service-recruitment',
@@ -123,7 +127,7 @@ export const COUNTRIES: CountryRecord[] = [
       'university-entrance-exams',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['GCSE / A-Levels', 'Bachelor (Honours)', 'Postgraduate / PGCE', 'Professional Qualification'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'salary-calculator',
       'notice-period-calculator',
@@ -132,19 +136,14 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'What is the UK Civil Service Fast Stream?',
+        question: 'Does the Grade Calculator support UK Honours classifications?',
         answer:
-          'The Fast Stream is the UK government’s accelerated leadership development scheme for graduates and existing civil servants, assessed through online tests and assessment centres.',
-      },
-      {
-        question: 'Where are official NHS and UK government roles listed?',
-        answer:
-          'Central government roles appear on Civil Service Jobs, while healthcare roles are hosted on NHS Jobs and Health Careers UK.',
+          'Yes. Select UK Honours Classification inside the Grade Calculator to map weighted coursework scores to 1st, 2:1, 2:2, and 3rd thresholds.',
       },
     ],
-    seoTitle: 'United Kingdom – Civil Service, NHS & Career Guides | RajJobBox',
+    seoTitle: 'Job and Exam Tools in UK | RajJobBox',
     metaDescription:
-      'Explore UK Civil Service Fast Stream, NHS healthcare recruitment, policing entry routes, and UK career calculators on RajJobBox.',
+      'Explore UK job and exam tools: GBP salary calculator, notice period calculator, UK Honours grade tool, and application tracker on RajJobBox.',
     status: 'published',
   },
   {
@@ -155,12 +154,14 @@ export const COUNTRIES: CountryRecord[] = [
     region: 'North America',
     currencyCode: 'CAD',
     currencySymbol: 'C$',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'GC Jobs & Job Bank Canada',
     officialJobsPortalUrl: 'https://www.canada.ca/en/services/jobs/opportunities/government.html',
     overview:
-      'Canada combines merit-based federal public service competitions, Red Seal skilled trades certification, regulated provincial licensing, and standardized language assessments for academic and immigration pathways.',
+      'Examination, skilled-trades experience, and CAD compensation utilities built for Canadian public-service competitions, hourly/salaried roles, and academic evaluations.',
     systemNotes:
-      'Federal public service applications emphasize essential and asset merit criteria, official language proficiency (English/French), and standardized Public Service Commission tests.',
+      'Pre-configures CAD (C$) pay calculators, cumulative work experience tracking (with overlap merging), and 4.0 GPA / percentage conversions.',
     categorySlugs: [
       'public-service-recruitment',
       'government-jobs',
@@ -170,7 +171,7 @@ export const COUNTRIES: CountryRecord[] = [
       'professional-certifications',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['High School / Trades Diploma', 'College Diploma', 'Bachelor Degree', 'Red Seal Endorsement'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'hourly-to-monthly-salary-converter',
       'work-experience-calculator',
@@ -179,14 +180,14 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'What is the Red Seal endorsement in Canada?',
+        question: 'Can I calculate non-overlapping work experience for Canadian applications?',
         answer:
-          'The Red Seal Program sets common interprovincial standards for skilled trades across Canada, allowing certified tradespeople to work across provinces and territories without re-examination.',
+          'Yes. The Work Experience Calculator merges overlapping employment dates when enabled so cumulative duration is counted accurately.',
       },
     ],
-    seoTitle: 'Canada – Public Service Jobs, Red Seal & Exams | RajJobBox',
+    seoTitle: 'Career and Exam Tools in Canada | RajJobBox',
     metaDescription:
-      'Discover Canadian federal public service competitions, Red Seal skilled trades exams, language tests, and career tools on RajJobBox.',
+      'Free Canadian career and exam utilities: CAD hourly and salary calculators, work experience calculator, eligibility checker, and resume audit.',
     status: 'published',
   },
   {
@@ -197,12 +198,14 @@ export const COUNTRIES: CountryRecord[] = [
     region: 'Oceania',
     currencyCode: 'AUD',
     currencySymbol: 'A$',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'APSJobs (Australian Public Service)',
     officialJobsPortalUrl: 'https://www.apsjobs.gov.au',
     overview:
-      'Australia’s career landscape features merit-based Australian Public Service (APS) recruitment, Australian Defence Force selection, graduate medical admissions (GAMSAT), and national vocational training standards.',
+      'Interactive salary, notice period, study planning, and application tracking tools adapted for Australian public-service, medical/academic, and private-sector applicants.',
     systemNotes:
-      'APS vacancies use the Integrated Leadership System and Work Level Standards, evaluating applicants through pitch statements, cognitive assessments, and structured interviews.',
+      'Pre-selects AUD (A$) across compensation tools alongside flexible study timetable and assessment score calculators.',
     categorySlugs: [
       'public-service-recruitment',
       'government-jobs',
@@ -212,7 +215,7 @@ export const COUNTRIES: CountryRecord[] = [
       'language-proficiency-exams',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['Certificate III / IV (VET)', 'Bachelor Degree', 'Honours / Postgraduate'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'salary-calculator',
       'notice-period-calculator',
@@ -221,14 +224,14 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'How do candidates apply for Australian Public Service jobs?',
+        question: 'Can Australian hourly rates be converted to annual and monthly pay?',
         answer:
-          'Official federal openings and graduate programs are published on APSJobs.gov.au alongside agency-specific portals.',
+          'Yes. Use the Hourly to Monthly Salary Converter with AUD (A$) selected and enter your weekly hours and overtime.',
       },
     ],
-    seoTitle: 'Australia – APS Government Jobs, Defence & Exams | RajJobBox',
+    seoTitle: 'Job and Exam Tools in Australia | RajJobBox',
     metaDescription:
-      'Explore Australian Public Service (APS) hiring, ADF careers, GAMSAT medical testing, and Australian career calculators on RajJobBox.',
+      'Use free Australian job and exam tools: AUD salary & hourly converters, notice period calculator, study planner, and application tracker.',
     status: 'published',
   },
   {
@@ -239,12 +242,14 @@ export const COUNTRIES: CountryRecord[] = [
     region: 'Europe',
     currencyCode: 'EUR',
     currencySymbol: '€',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'SERVICE.BUND.DE & Bundesagentur für Arbeit',
     officialJobsPortalUrl: 'https://www.service.bund.de',
     overview:
-      'Germany features dual-system vocational training (Ausbildung), IHK chamber examinations, public-sector Laufbahn careers (Öffentlicher Dienst), and standardized German language exams for university entry.',
+      'Euro-denominated compensation calculators, notice period timelines, work experience tools, and study planners designed for careers and exams in Germany.',
     systemNotes:
-      'Academic and vocational pathways in Germany place strong emphasis on recognized formal qualifications, chamber-certified exams (IHK/HWK), and verified language levels (CEFR B2/C1).',
+      'Pre-selects EUR (€) currency and supports customizable notice periods in months, weeks, or days as well as weighted grade calculations.',
     categorySlugs: [
       'public-service-recruitment',
       'administrative-services',
@@ -254,7 +259,7 @@ export const COUNTRIES: CountryRecord[] = [
       'university-entrance-exams',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['Abitur / Secondary', 'Ausbildung / Vocational', 'Bachelor / Master (Hochschule)', 'Meister Qualification'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'grade-calculator',
       'notice-period-calculator',
@@ -263,14 +268,14 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'Where are German federal public service positions listed?',
+        question: 'Can I calculate multi-month notice periods common in Germany?',
         answer:
-          'Official federal administrative, technical, and civil service vacancies are listed on SERVICE.BUND.DE.',
+          'Yes. The Notice Period Calculator accepts calendar months, weeks, or days and displays your exact Last Working Day.',
       },
     ],
-    seoTitle: 'Germany – Public Service, Ausbildung & Exams | RajJobBox',
+    seoTitle: 'Job and Career Tools in Germany | RajJobBox',
     metaDescription:
-      'Learn about German Öffentlicher Dienst recruitment, IHK vocational exams, TestDaF language certification, and career tools on RajJobBox.',
+      'Explore free career and exam tools for Germany: EUR salary calculator, monthly notice period calculator, work experience, and study planners.',
     status: 'published',
   },
   {
@@ -281,12 +286,14 @@ export const COUNTRIES: CountryRecord[] = [
     region: 'Europe',
     currencyCode: 'EUR',
     currencySymbol: '€',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'Choisir le service public',
     officialJobsPortalUrl: 'https://choisirleservicepublic.gouv.fr',
     overview:
-      'France recruits civil servants primarily through structured competitive examinations (Concours de la Fonction Publique) across Categories A, B, and C, alongside Grandes Écoles pathways and official DELF/DALF language certifications.',
+      'Competitive examination countdowns, study time planners, weighted marks calculators, and EUR salary tools for candidates preparing in France.',
     systemNotes:
-      'Public-sector concours in France are strictly categorized by education level and ministry, with separate internal (interne) and external (externe) candidate tracks.',
+      'Supports weighted multi-stage exam scoring (written + oral), EUR (€) compensation, and custom exam age checks.',
     categorySlugs: [
       'civil-services',
       'public-service-recruitment',
@@ -296,80 +303,43 @@ export const COUNTRIES: CountryRecord[] = [
       'language-proficiency-exams',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['Baccalauréat (Cat. B)', 'Licence / Master (Cat. A)', 'CAP / BEP (Cat. C)'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'exam-countdown-calculator',
       'study-time-calculator',
+      'marks-calculator',
       'salary-calculator',
-      'exam-age-limit-calculator',
     ],
     faqs: [
       {
-        question: 'What are Categories A, B, and C in French civil service exams?',
+        question: 'How can I calculate combined written and oral exam weights?',
         answer:
-          'French Fonction Publique concours group roles by responsibility and qualification: Category A (management/policy, typically Bachelor/Master), Category B (intermediate/supervisory, Baccalauréat), and Category C (operational/administrative).',
+          'Use our Marks Calculator to assign percentage weights to written and oral stages and compute your composite score.',
       },
     ],
-    seoTitle: 'France – Fonction Publique Concours & Exams | RajJobBox',
+    seoTitle: 'Job and Exam Tools in France | RajJobBox',
     metaDescription:
-      'Explore French civil service concours, teaching and engineering tracks, DELF/DALF exams, and career calculators on RajJobBox.',
-    status: 'published',
-  },
-  {
-    id: 'jp',
-    slug: 'japan',
-    name: 'Japan',
-    code: 'JP',
-    region: 'East Asia',
-    currencyCode: 'JPY',
-    currencySymbol: '¥',
-    officialJobsPortalName: 'National Personnel Authority (Jinjiin)',
-    officialJobsPortalUrl: 'https://www.jinji.go.jp',
-    overview:
-      'Japan administers centralized National Public Service Recruitment Examinations (Kokka Komuin), national IT engineering certifications (ITEE/FE), university entrance assessments, and the global JLPT language proficiency test.',
-    systemNotes:
-      'Both public-sector and major corporate hiring in Japan follow structured annual recruitment cycles alongside nationally recognized technical and language certifications.',
-    categorySlugs: [
-      'civil-services',
-      'public-service-recruitment',
-      'technical-and-it-certifications',
-      'language-proficiency-exams',
-      'university-entrance-exams',
-      'private-sector-recruitment',
-    ],
-    popularQualifications: ['High School Graduate', 'University Graduate (Shinsotsu)', 'Mid-Career / Certified Engineer'],
-    recommendedToolSlugs: [
-      'exam-countdown-calculator',
-      'study-timetable-generator',
-      'salary-calculator',
-      'daily-study-planner',
-    ],
-    faqs: [
-      {
-        question: 'Who administers Japan’s National Public Service Examinations?',
-        answer:
-          'The National Personnel Authority (Jinjiin) conducts examinations for national civil service tracks and publishes official eligibility and schedules on jinji.go.jp.',
-      },
-    ],
-    seoTitle: 'Japan – National Civil Service, JLPT & IT Exams | RajJobBox',
-    metaDescription:
-      'Explore Japan National Public Service exams, JLPT language certification, IPA IT Engineers exams, and career calculators on RajJobBox.',
+      'Free exam and career tools for France: weighted marks calculator, exam countdown, study planner, and EUR salary calculator.',
     status: 'published',
   },
   {
     id: 'ae',
-    slug: 'united-arab-emirates',
+    slug: 'uae',
+    aliases: ['united-arab-emirates'],
     name: 'United Arab Emirates',
+    displayName: 'UAE',
     code: 'AE',
     region: 'Middle East',
     currencyCode: 'AED',
     currencySymbol: 'AED',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'FAHR & Nafis Federal Careers',
     officialJobsPortalUrl: 'https://www.fahr.gov.ae',
     overview:
-      'The United Arab Emirates offers federal and emirate-level government careers, UAE Nationals placement initiatives via Nafis, regulated medical licensing exams (DHA/DOH/MOHAP), and major international finance and tech hiring.',
+      'AED salary calculators, cumulative clinical/work experience calculators, notice period timelines, and application trackers built for UAE government and private-sector professionals.',
     systemNotes:
-      'Regulated professions—especially healthcare, engineering, and financial services—require credential verification and licensing assessments prior to employment.',
+      'Defaults to AED currency, supports zero-tax or custom-deduction take-home pay modeling, and merges multi-employer experience durations.',
     categorySlugs: [
       'government-jobs',
       'public-service-recruitment',
@@ -378,7 +348,7 @@ export const COUNTRIES: CountryRecord[] = [
       'technical-and-it-certifications',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['Diploma / Vocational', 'Bachelor Degree', 'Licensed Medical / Professional Credential'],
+    popularQualifications: ['Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'salary-calculator',
       'work-experience-calculator',
@@ -387,14 +357,14 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'Which portals list official UAE federal government opportunities?',
+        question: 'Does the UAE Salary Calculator allow 0% income tax settings?',
         answer:
-          'Federal human resources policies and official recruitment frameworks are published by FAHR (fahr.gov.ae), alongside Nafis for UAE nationals and emirate-level portals.',
+          'Yes. You control both income tax and pension/social deduction percentages manually, including 0% tax.',
       },
     ],
-    seoTitle: 'United Arab Emirates – Government, Medical & Career Guides | RajJobBox',
+    seoTitle: 'Job and Career Tools in UAE | RajJobBox',
     metaDescription:
-      'Explore UAE federal careers, DHA/MOHAP medical licensing assessments, banking and private-sector tools on RajJobBox.',
+      'Use free UAE job and career calculators: AED salary calculator, work experience verification, notice period tool, and application tracker.',
     status: 'published',
   },
   {
@@ -405,12 +375,14 @@ export const COUNTRIES: CountryRecord[] = [
     region: 'Southeast Asia',
     currencyCode: 'SGD',
     currencySymbol: 'S$',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
     officialJobsPortalName: 'Careers@Gov & MyCareersFuture',
     officialJobsPortalUrl: 'https://www.careers.gov.sg',
     overview:
-      'Singapore maintains a unified public-sector hiring gateway (Careers@Gov), national continuing-education standards through SkillsFuture WSQ, and globally benchmarked banking, technology, and education careers.',
+      'SGD compensation calculators, GPA/percentage converters, notice period schedulers, and resume checklists for Singapore public-service and corporate applicants.',
     systemNotes:
-      'Public service recruitment emphasizes structured competency interviews, analytical assessments, and continuous upskilling credentials recognized across industries.',
+      'Pre-selects SGD (S$) currency with customizable CPF/deduction percentages and 4.0/5.0 GPA scale options.',
     categorySlugs: [
       'civil-services',
       'public-service-recruitment',
@@ -419,7 +391,7 @@ export const COUNTRIES: CountryRecord[] = [
       'teaching-and-education',
       'private-sector-recruitment',
     ],
-    popularQualifications: ['Polytechnic Diploma / ITE', 'University Degree', 'SkillsFuture WSQ Credential'],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
     recommendedToolSlugs: [
       'salary-calculator',
       'notice-period-calculator',
@@ -428,14 +400,57 @@ export const COUNTRIES: CountryRecord[] = [
     ],
     faqs: [
       {
-        question: 'What is the official portal for Singapore Public Service jobs?',
+        question: 'Can I factor CPF contributions into the Singapore Salary Calculator?',
         answer:
-          'Careers@Gov (careers.gov.sg) is the official central portal for ministries, statutory boards, and Singapore Public Service positions.',
+          'Yes. Enter your applicable employee contribution percentage in the Pension / PF / Social Deduction field to model monthly take-home SGD pay.',
       },
     ],
-    seoTitle: 'Singapore – Public Service, WSQ & Career Guides | RajJobBox',
+    seoTitle: 'Job and Exam Tools in Singapore | RajJobBox',
     metaDescription:
-      'Explore Singapore Careers@Gov public service recruitment, SkillsFuture WSQ certifications, and Singapore career tools on RajJobBox.',
+      'Free Singapore job and career tools: SGD salary calculator, notice period calculator, GPA converters, and resume checklist.',
+    status: 'published',
+  },
+  {
+    id: 'jp',
+    slug: 'japan',
+    name: 'Japan',
+    code: 'JP',
+    region: 'East Asia',
+    currencyCode: 'JPY',
+    currencySymbol: '¥',
+    defaultGradeScale: 'us',
+    defaultCgpaFormula: 'scale4',
+    officialJobsPortalName: 'National Personnel Authority (Jinjiin)',
+    officialJobsPortalUrl: 'https://www.jinji.go.jp',
+    overview:
+      'Examination countdowns, weekly study timetable generators, negative marking calculators, and JPY salary calculators tailored for Japan’s public-service, IT, and language test candidates.',
+    systemNotes:
+      'Supports JPY (¥) currency and structured study planning tools for long-cycle annual examinations.',
+    categorySlugs: [
+      'civil-services',
+      'public-service-recruitment',
+      'technical-and-it-certifications',
+      'language-proficiency-exams',
+      'university-entrance-exams',
+      'private-sector-recruitment',
+    ],
+    popularQualifications: ['School', 'Undergraduate', 'Graduate', 'Postgraduate', 'Professional'],
+    recommendedToolSlugs: [
+      'exam-countdown-calculator',
+      'study-timetable-generator',
+      'salary-calculator',
+      'daily-study-planner',
+    ],
+    faqs: [
+      {
+        question: 'Can I plan long-term exam prep in Japan with these tools?',
+        answer:
+          'Yes. Combine the Exam Countdown Calculator, Study Time Calculator, and Daily Study Planner to manage multi-month preparation.',
+      },
+    ],
+    seoTitle: 'Job and Exam Tools in Japan | RajJobBox',
+    metaDescription:
+      'Explore free exam and career tools for Japan: JPY salary calculator, exam countdown, study timetable generator, and daily planner.',
     status: 'published',
   },
 ];
