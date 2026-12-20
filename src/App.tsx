@@ -3,6 +3,7 @@ import {
   getCategoryBySlug,
   getCountryBySlug,
   getToolBySlug,
+  getToolCategoryBySlug,
 } from './data';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
@@ -10,6 +11,7 @@ import { CountriesPage, CountryDetailPage } from './pages/CountryPages';
 import { CategoriesPage, CategoryDetailPage } from './pages/ExamAndCategoryPages';
 import { ToolDetailPage, ToolsPage } from './pages/ToolPages';
 import { SearchPage } from './pages/SearchPage';
+import { SavedToolsPage } from './pages/SavedToolsPage';
 import { AboutPage, ContactPage, NotFoundPage } from './pages/DirectoryPages';
 import { applyPageSeo } from './utils/seo';
 
@@ -142,16 +144,25 @@ export default function App() {
       });
     } else if (cleanPath.startsWith('/category/')) {
       const slug = cleanPath.replace('/category/', '');
-      const cat = getCategoryBySlug(slug);
+      const toolCat = getToolCategoryBySlug(slug);
+      const cat = toolCat || getCategoryBySlug(slug);
+      const desc = toolCat ? toolCat.description : (cat && 'shortDescription' in cat ? cat.shortDescription : 'Tool category on RajJobBox.');
       applyPageSeo({
-        title: cat ? `${cat.name} Tools & Countries | RajJobBox` : 'Category Not Found | RajJobBox',
-        description: cat?.shortDescription || 'Tool category on RajJobBox.',
+        title: cat ? `${cat.name} Tools | RajJobBox` : 'Category Not Found | RajJobBox',
+        description: desc,
         path: cleanPath,
         breadcrumbs: [
           { name: 'Home', path: '/' },
           { name: 'Categories', path: '/categories' },
           { name: cat?.name || slug, path: cleanPath },
         ],
+      });
+    } else if (cleanPath === '/saved') {
+      applyPageSeo({
+        title: 'Saved Exam Tools | RajJobBox',
+        description: 'View and manage exam and career tools you saved locally in your browser.',
+        path: '/saved',
+        breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Saved Tools', path: '/saved' }],
       });
     } else if (cleanPath === '/tools') {
       applyPageSeo({
@@ -251,6 +262,16 @@ export default function App() {
         onNavigate={navigate}
       />
     );
+  } else if (cleanPath === '/saved') {
+    content = (
+      <SavedToolsPage
+        bookmarks={bookmarks}
+        preferredCountry={preferredCountry}
+        onToggleBookmark={toggleBookmark}
+        onClearBookmarks={() => setBookmarks([])}
+        onNavigate={navigate}
+      />
+    );
   } else if (cleanPath === '/tools') {
     content = (
       <ToolsPage
@@ -278,8 +299,10 @@ export default function App() {
         initialQuery={params.get('q') || ''}
         initialCountry={params.get('country') || ''}
         initialCategory={params.get('category') || ''}
+        initialToolCategory={params.get('toolCategory') || ''}
         initialToolType={params.get('type') || 'All Tools'}
         initialQualification={params.get('level') || ''}
+        initialSort={params.get('sort') || 'relevant'}
         preferredCountry={preferredCountry}
         onChangePreferredCountry={updatePreferredCountry}
         bookmarks={bookmarks}
@@ -299,6 +322,8 @@ export default function App() {
     <Layout
       currentPath={cleanPath}
       preferredCountry={preferredCountry}
+      onChangePreferredCountry={updatePreferredCountry}
+      bookmarkCount={bookmarks.length}
       onNavigate={navigate}
       isDark={isDark}
       onToggleTheme={() => setIsDark((d) => !d)}

@@ -1,13 +1,16 @@
 import { CATEGORIES } from '../data/categories.ts';
 import { COUNTRIES } from '../data/countries.ts';
+import { TOOL_CATEGORIES } from '../data/toolCategories.ts';
 import { TOOLS } from '../data/tools.ts';
 
 const BASE_URL = 'https://rajjobbox.online';
 
 export function buildSitemapXml(): string {
   const publishedCountries = COUNTRIES.filter((c) => c.status === 'published');
+  const publishedToolCategories = TOOL_CATEGORIES.filter((tc) => tc.status === 'published');
   const publishedCategories = CATEGORIES.filter((cat) => cat.status === 'published');
   const publishedTools = TOOLS.filter((t) => t.status === 'published');
+  const toolSlugSet = new Set(publishedTools.map((t) => t.slug));
 
   const staticRoutes = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
@@ -31,7 +34,16 @@ export function buildSitemapXml(): string {
       changefreq: 'weekly',
     }));
 
-  // Only include category pages mapped to at least one published country
+  // Only include published 15 main tool categories with at least 1 real tool
+  const toolCategoryRoutes = publishedToolCategories
+    .filter((tc) => tc.toolSlugs.some((slug) => toolSlugSet.has(slug)))
+    .map((tc) => ({
+      path: `/category/${tc.slug}`,
+      priority: '0.85',
+      changefreq: 'weekly',
+    }));
+
+  // Keep existing non-empty sector categories
   const categoryRoutes = publishedCategories
     .filter((cat) => publishedCountries.some((c) => c.categorySlugs.includes(cat.slug)))
     .map((cat) => ({
@@ -47,7 +59,13 @@ export function buildSitemapXml(): string {
   }));
 
   const seen = new Set<string>();
-  const all = [...staticRoutes, ...countryRoutes, ...categoryRoutes, ...toolRoutes].filter((r) => {
+  const all = [
+    ...staticRoutes,
+    ...countryRoutes,
+    ...toolCategoryRoutes,
+    ...categoryRoutes,
+    ...toolRoutes,
+  ].filter((r) => {
     if (seen.has(r.path)) return false;
     seen.add(r.path);
     return true;
@@ -76,6 +94,7 @@ export function buildRobotsTxt(): string {
   return `User-agent: *
 Allow: /
 Disallow: /search
+Disallow: /saved
 
 Sitemap: ${BASE_URL}/sitemap.xml
 `;

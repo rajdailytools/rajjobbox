@@ -38,18 +38,21 @@ export function CountriesPage({
 
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#101B3D] dark:text-white">
-            Explore Job &amp; Exam Tools by Country
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#8B35F5] dark:text-[#20D9F2]">
+            10 Launch Countries
+          </p>
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-extrabold text-[#10133F] dark:text-white">
+            Explore Exam &amp; Job Tools by Country
           </h1>
-          <p className="mt-2 text-base text-[#64748B] dark:text-slate-300 max-w-3xl">
-            Browse all {countries.length} launch countries with localized tool defaults, currency support, grading scales, and official recruitment gateways.
+          <p className="mt-2 text-sm sm:text-base text-[#5B6488] dark:text-slate-300 max-w-3xl">
+            Browse all {countries.length} supported countries with localized currency defaults, grading scales, relevant tools, and official recruitment gateways.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <label
             htmlFor="countries-remember-select"
-            className="text-xs font-semibold text-[#64748B] dark:text-slate-400"
+            className="text-xs font-bold text-[#5B6488] dark:text-slate-400"
           >
             Remember My Country:
           </label>
@@ -57,7 +60,7 @@ export function CountriesPage({
             id="countries-remember-select"
             value={preferredCountry}
             onChange={(e) => onChangePreferredCountry(e.target.value)}
-            className="rounded-xl border border-[#DCE4F2] dark:border-slate-700 bg-white dark:bg-[#101B3D] px-3 py-2 text-xs sm:text-sm font-medium text-[#172554] dark:text-slate-100"
+            className="rounded-xl border border-[#D9D6FE] dark:border-white/15 bg-white dark:bg-[#13184A] px-3 py-2 text-xs sm:text-sm font-semibold text-[#10133F] dark:text-slate-100"
           >
             <option value="">All Countries</option>
             {countries.map((c) => (

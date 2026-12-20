@@ -1,0 +1,378 @@
+import type { PublishStatus } from '../types/content.ts';
+
+export interface ToolCategoryRecord {
+  id: string;
+  slug: string;
+  name: string;
+  shortName: string;
+  description: string;
+  iconName: string;
+  /** Tailwind gradient classes for 3D icon badge & glowing card frame */
+  cardGradient: string;
+  iconGradient: string;
+  ringColor: string;
+  glowShadow: string;
+  accentHex: string;
+  toolSlugs: string[];
+  relatedSlugs: string[];
+  examTypes: string[];
+  note?: string;
+  status: PublishStatus;
+}
+
+export const TOOL_CATEGORIES: ToolCategoryRecord[] = [
+  {
+    id: 'tc-eligibility',
+    slug: 'exam-eligibility-checker',
+    name: 'Exam Eligibility Checker',
+    shortName: 'Exam Eligibility',
+    description:
+      'Verify minimum age, education level, and work experience criteria against the official notification rules you enter.',
+    iconName: 'ClipboardCheck',
+    cardGradient: 'from-[#6D28D9] via-[#8B35F5] to-[#4C1D95]',
+    iconGradient: 'from-[#60A5FA] via-[#818CF8] to-[#7C3AED]',
+    ringColor: 'border-[#B14CFF]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(139,53,245,0.65)]',
+    accentHex: '#8B35F5',
+    toolSlugs: [
+      'exam-eligibility-checker',
+      'exam-age-limit-calculator',
+      'work-experience-calculator',
+    ],
+    relatedSlugs: ['age-date-calculators', 'category-reservation-tools', 'qualification-education'],
+    examTypes: ['Government Exams', 'Civil Services', 'Banking', 'Defence', 'Police', 'Railway'],
+    status: 'published',
+  },
+  {
+    id: 'tc-age-date',
+    slug: 'age-date-calculators',
+    name: 'Age & Date Calculators',
+    shortName: 'Age & Date',
+    description:
+      'Calculate exact age as of any cut-off date, exam countdown days, total work tenure, and notice period end dates.',
+    iconName: 'CalendarDays',
+    cardGradient: 'from-[#0284C7] via-[#2563EB] to-[#1D4ED8]',
+    iconGradient: 'from-[#38BDF8] via-[#4169FF] to-[#2836C9]',
+    ringColor: 'border-[#20D9F2]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(32,217,242,0.58)]',
+    accentHex: '#20D9F2',
+    toolSlugs: [
+      'exam-age-limit-calculator',
+      'exam-countdown-calculator',
+      'work-experience-calculator',
+      'notice-period-calculator',
+    ],
+    relatedSlugs: ['exam-eligibility-checker', 'admit-card-exam-schedule', 'study-planner-preparation'],
+    examTypes: ['Government Exams', 'Competitive Exams', 'Private Careers'],
+    status: 'published',
+  },
+  {
+    id: 'tc-qualification',
+    slug: 'qualification-education',
+    name: 'Qualification & Education Tools',
+    shortName: 'Qualification & Ed.',
+    description:
+      'Convert CGPA, GPA, and percentage scores across university scales and verify academic totals accurately.',
+    iconName: 'GraduationCap',
+    cardGradient: 'from-[#D97706] via-[#F59E0B] to-[#EA580C]',
+    iconGradient: 'from-[#FDE047] via-[#FFC928] to-[#F97316]',
+    ringColor: 'border-[#FFC928]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(255,201,40,0.62)]',
+    accentHex: '#FFC928',
+    toolSlugs: [
+      'cgpa-to-percentage-converter',
+      'percentage-to-cgpa-converter',
+      'grade-calculator',
+      'exam-percentage-calculator',
+    ],
+    relatedSlugs: ['exam-eligibility-checker', 'document-certificate-tools', 'result-merit-calculators'],
+    examTypes: ['University Exams', 'Teaching', 'Government Exams', 'Competitive Exams'],
+    status: 'published',
+  },
+  {
+    id: 'tc-application',
+    slug: 'application-form-tools',
+    name: 'Application & Form Tools',
+    shortName: 'Application & Form',
+    description:
+      'Track recruitment applications, review resume readiness checklists, and verify service durations before applying.',
+    iconName: 'FileCheck2',
+    cardGradient: 'from-[#0891B2] via-[#0EA5E9] to-[#2563EB]',
+    iconGradient: 'from-[#22D3EE] via-[#38BDF8] to-[#4169FF]',
+    ringColor: 'border-[#20D9F2]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(32,217,242,0.55)]',
+    accentHex: '#20D9F2',
+    toolSlugs: [
+      'job-application-tracker',
+      'resume-score-checklist',
+      'work-experience-calculator',
+    ],
+    relatedSlugs: ['recruitment-exam-planning', 'document-certificate-tools', 'exam-eligibility-checker'],
+    examTypes: ['Government Exams', 'Private Careers', 'Banking'],
+    status: 'published',
+  },
+  {
+    id: 'tc-admit-schedule',
+    slug: 'admit-card-exam-schedule',
+    name: 'Admit Card & Exam Schedule Tools',
+    shortName: 'Admit & Schedule',
+    description:
+      'Count down days to exam dates, structure revision timetables around test windows, and track application stages.',
+    iconName: 'IdCard',
+    cardGradient: 'from-[#C026D3] via-[#9333EA] to-[#6B21A8]',
+    iconGradient: 'from-[#F472B6] via-[#C084FC] to-[#8B35F5]',
+    ringColor: 'border-[#F472B6]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(232,121,249,0.58)]',
+    accentHex: '#E879F9',
+    toolSlugs: [
+      'exam-countdown-calculator',
+      'study-timetable-generator',
+      'job-application-tracker',
+    ],
+    relatedSlugs: ['study-planner-preparation', 'age-date-calculators', 'mock-test-practice-tools'],
+    examTypes: ['Government Exams', 'Competitive Exams', 'University Exams'],
+    status: 'published',
+  },
+  {
+    id: 'tc-result-merit',
+    slug: 'result-merit-calculators',
+    name: 'Result & Merit Calculators',
+    shortName: 'Result & Merit',
+    description:
+      'Compute total marks, net scores, percentage averages, and letter grades from official marking schemes.',
+    iconName: 'BarChart3',
+    cardGradient: 'from-[#059669] via-[#10B981] to-[#0D9488]',
+    iconGradient: 'from-[#34D399] via-[#14B8A6] to-[#0284C7]',
+    ringColor: 'border-[#34D399]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(16,185,129,0.55)]',
+    accentHex: '#10B981',
+    toolSlugs: [
+      'exam-percentage-calculator',
+      'marks-calculator',
+      'grade-calculator',
+      'negative-marking-calculator',
+    ],
+    relatedSlugs: ['marks-negative-marking', 'cut-off-selection-tools', 'qualification-education'],
+    examTypes: ['Competitive Exams', 'University Exams', 'Government Exams'],
+    status: 'published',
+  },
+  {
+    id: 'tc-cutoff',
+    slug: 'cut-off-selection-tools',
+    name: 'Cut-Off & Selection Tools',
+    shortName: 'Cut-Off & Selection',
+    description:
+      'Estimate net marks after negative marking and evaluate percentages against target scores you set manually.',
+    iconName: 'Target',
+    cardGradient: 'from-[#E11D48] via-[#DB2777] to-[#9333EA]',
+    iconGradient: 'from-[#FB7185] via-[#F472B6] to-[#B14CFF]',
+    ringColor: 'border-[#FB7185]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(244,63,94,0.55)]',
+    accentHex: '#F43F5E',
+    toolSlugs: [
+      'negative-marking-calculator',
+      'marks-calculator',
+      'exam-percentage-calculator',
+    ],
+    relatedSlugs: ['result-merit-calculators', 'marks-negative-marking', 'mock-test-practice-tools'],
+    examTypes: ['Competitive Exams', 'Civil Services', 'Banking', 'Railway'],
+    note: 'Official cut-off marks are determined exclusively by the conducting authority after examination results are released.',
+    status: 'published',
+  },
+  {
+    id: 'tc-mock-test',
+    slug: 'mock-test-practice-tools',
+    name: 'Mock Test & Practice Tools',
+    shortName: 'Mock & Practice',
+    description:
+      'Score mock attempts with penalty deductions, track study hours, and plan countdown pacing before exam day.',
+    iconName: 'Timer',
+    cardGradient: 'from-[#4F46E5] via-[#4169FF] to-[#2836C9]',
+    iconGradient: 'from-[#818CF8] via-[#60A5FA] to-[#20D9F2]',
+    ringColor: 'border-[#4169FF]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(65,105,255,0.62)]',
+    accentHex: '#4169FF',
+    toolSlugs: [
+      'negative-marking-calculator',
+      'marks-calculator',
+      'exam-countdown-calculator',
+      'study-time-calculator',
+    ],
+    relatedSlugs: ['marks-negative-marking', 'study-planner-preparation', 'cut-off-selection-tools'],
+    examTypes: ['Competitive Exams', 'Banking', 'Railway', 'Defence', 'University Exams'],
+    status: 'published',
+  },
+  {
+    id: 'tc-marks-negative',
+    slug: 'marks-negative-marking',
+    name: 'Marks & Negative Marking Tools',
+    shortName: 'Marks & Penalties',
+    description:
+      'Calculate accurate net exam scores under custom negative marking ratios (1/3, 1/4, 0.5, or custom penalties).',
+    iconName: 'MinusCircle',
+    cardGradient: 'from-[#7C3AED] via-[#B14CFF] to-[#4F46E5]',
+    iconGradient: 'from-[#C084FC] via-[#8B35F5] to-[#4169FF]',
+    ringColor: 'border-[#C084FC]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(177,76,255,0.62)]',
+    accentHex: '#B14CFF',
+    toolSlugs: [
+      'negative-marking-calculator',
+      'marks-calculator',
+      'exam-percentage-calculator',
+      'grade-calculator',
+    ],
+    relatedSlugs: ['result-merit-calculators', 'mock-test-practice-tools', 'cut-off-selection-tools'],
+    examTypes: ['Competitive Exams', 'Civil Services', 'Banking', 'Railway', 'Defence'],
+    status: 'published',
+  },
+  {
+    id: 'tc-study-planner',
+    slug: 'study-planner-preparation',
+    name: 'Study Planner & Preparation Tools',
+    shortName: 'Study Planner',
+    description:
+      'Build balanced weekly study timetables, calculate total preparation hours, and manage daily checklists locally.',
+    iconName: 'CalendarRange',
+    cardGradient: 'from-[#0D9488] via-[#06B6D4] to-[#2563EB]',
+    iconGradient: 'from-[#2DD4BF] via-[#20D9F2] to-[#3B82F6]',
+    ringColor: 'border-[#2DD4BF]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(45,212,191,0.55)]',
+    accentHex: '#14B8A6',
+    toolSlugs: [
+      'study-time-calculator',
+      'study-timetable-generator',
+      'daily-study-planner',
+      'exam-countdown-calculator',
+    ],
+    relatedSlugs: ['mock-test-practice-tools', 'admit-card-exam-schedule', 'skill-test-typing-tools'],
+    examTypes: ['Study Planning', 'University Exams', 'Competitive Exams', 'Government Exams'],
+    status: 'published',
+  },
+  {
+    id: 'tc-category-reservation',
+    slug: 'category-reservation-tools',
+    name: 'Category & Reservation Tools',
+    shortName: 'Category & Rules',
+    description:
+      'Evaluate eligibility and age limits by entering the official age relaxation or reservation rules from your exam notice.',
+    iconName: 'ShieldAlert',
+    cardGradient: 'from-[#2836C9] via-[#4169FF] to-[#7C3AED]',
+    iconGradient: 'from-[#60A5FA] via-[#818CF8] to-[#A855F7]',
+    ringColor: 'border-[#60A5FA]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(65,105,255,0.58)]',
+    accentHex: '#60A5FA',
+    toolSlugs: [
+      'exam-age-limit-calculator',
+      'exam-eligibility-checker',
+    ],
+    relatedSlugs: ['exam-eligibility-checker', 'age-date-calculators', 'application-form-tools'],
+    examTypes: ['Government Exams', 'Civil Services', 'Police', 'Defence'],
+    note: 'Reservation quotas and age relaxations vary by jurisdiction and exam. Always enter the exact values from your official recruitment notification.',
+    status: 'published',
+  },
+  {
+    id: 'tc-physical-fitness',
+    slug: 'physical-test-fitness',
+    name: 'Physical Test & Fitness Tools',
+    shortName: 'Physical & Fitness',
+    description:
+      'Dedicated physical efficiency and endurance test utilities are planned for future releases. Always refer to official defence or police standards.',
+    iconName: 'Dumbbell',
+    cardGradient: 'from-[#EA580C] via-[#F97316] to-[#D97706]',
+    iconGradient: 'from-[#FB923C] via-[#FBBF24] to-[#F59E0B]',
+    ringColor: 'border-[#FB923C]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(249,115,22,0.55)]',
+    accentHex: '#F97316',
+    toolSlugs: [],
+    relatedSlugs: ['exam-eligibility-checker', 'age-date-calculators', 'study-planner-preparation'],
+    examTypes: ['Defence', 'Police'],
+    note: 'Interactive physical standard and fitness calculators are not yet published. Check official recruitment notices for verified physical requirements.',
+    status: 'published',
+  },
+  {
+    id: 'tc-document-cert',
+    slug: 'document-certificate-tools',
+    name: 'Document & Certificate Tools',
+    shortName: 'Docs & Certificates',
+    description:
+      'Review application resume checklists and convert transcript grades or CGPA values for official form submissions.',
+    iconName: 'FileBadge',
+    cardGradient: 'from-[#2563EB] via-[#4F46E5] to-[#7C3AED]',
+    iconGradient: 'from-[#38BDF8] via-[#6366F1] to-[#A855F7]',
+    ringColor: 'border-[#818CF8]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(99,102,241,0.58)]',
+    accentHex: '#6366F1',
+    toolSlugs: [
+      'resume-score-checklist',
+      'cgpa-to-percentage-converter',
+      'percentage-to-cgpa-converter',
+    ],
+    relatedSlugs: ['application-form-tools', 'qualification-education', 'recruitment-exam-planning'],
+    examTypes: ['Government Exams', 'University Exams', 'Private Careers'],
+    status: 'published',
+  },
+  {
+    id: 'tc-skill-typing',
+    slug: 'skill-test-typing-tools',
+    name: 'Skill Test & Typing Tools',
+    shortName: 'Skill & Typing',
+    description:
+      'Plan focused skill-building sessions and calculate daily practice hours for typing and proficiency exams.',
+    iconName: 'Keyboard',
+    cardGradient: 'from-[#0EA5E9] via-[#06B6D4] to-[#0D9488]',
+    iconGradient: 'from-[#38BDF8] via-[#20D9F2] to-[#2DD4BF]',
+    ringColor: 'border-[#20D9F2]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(6,182,212,0.58)]',
+    accentHex: '#06B6D4',
+    toolSlugs: [
+      'study-time-calculator',
+      'daily-study-planner',
+    ],
+    relatedSlugs: ['study-planner-preparation', 'mock-test-practice-tools', 'application-form-tools'],
+    examTypes: ['Government Exams', 'Banking', 'Railway', 'Private Careers'],
+    note: 'Timed browser typing tests are planned for a future update; use our Study Time and Daily Planner utilities to structure practice blocks today.',
+    status: 'published',
+  },
+  {
+    id: 'tc-recruitment-planning',
+    slug: 'recruitment-exam-planning',
+    name: 'Recruitment & Exam Planning Tools',
+    shortName: 'Recruitment Plan',
+    description:
+      'Compare job salaries, convert hourly pay, calculate work experience, plan notice periods, and track applications.',
+    iconName: 'Briefcase',
+    cardGradient: 'from-[#B45309] via-[#D97706] to-[#F59E0B]',
+    iconGradient: 'from-[#FCD34D] via-[#FFC928] to-[#EA580C]',
+    ringColor: 'border-[#FFC928]',
+    glowShadow: 'shadow-[0_12px_32px_-8px_rgba(245,158,11,0.58)]',
+    accentHex: '#F59E0B',
+    toolSlugs: [
+      'job-application-tracker',
+      'salary-calculator',
+      'hourly-to-monthly-salary-converter',
+      'notice-period-calculator',
+      'work-experience-calculator',
+    ],
+    relatedSlugs: ['application-form-tools', 'age-date-calculators', 'exam-eligibility-checker'],
+    examTypes: ['Private Careers', 'Salary and Finance', 'Government Exams'],
+    status: 'published',
+  },
+];
+
+export const QUICK_ACCESS_CATEGORY_SLUGS = [
+  'exam-eligibility-checker',
+  'age-date-calculators',
+  'qualification-education',
+  'mock-test-practice-tools',
+];
+
+export const POPULAR_SEARCH_SUGGESTIONS = [
+  'Age Calculator',
+  'Exam Eligibility',
+  'Negative Marking',
+  'CGPA to Percentage',
+  'Exam Countdown',
+  'Study Timetable',
+  'Salary Calculator',
+  'Marks Calculator',
+];

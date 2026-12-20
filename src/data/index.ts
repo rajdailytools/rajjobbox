@@ -1,9 +1,11 @@
 import { CATEGORIES } from './categories.ts';
 import { COUNTRIES } from './countries.ts';
+import { TOOL_CATEGORIES } from './toolCategories.ts';
 import { TOOLS } from './tools.ts';
 
 export const getPublishedCountries = () => COUNTRIES.filter((c) => c.status === 'published');
 export const getPublishedCategories = () => CATEGORIES.filter((c) => c.status === 'published');
+export const getPublishedToolCategories = () => TOOL_CATEGORIES.filter((tc) => tc.status === 'published');
 export const getPublishedTools = () => TOOLS.filter((t) => t.status === 'published');
 
 export const getCountryBySlug = (slug: string) =>
@@ -12,8 +14,20 @@ export const getCountryBySlug = (slug: string) =>
 export const getCategoryBySlug = (slug: string) =>
   getPublishedCategories().find((c) => c.slug === slug);
 
+export const getToolCategoryBySlug = (slug: string) =>
+  getPublishedToolCategories().find((tc) => tc.slug === slug);
+
 export const getToolBySlug = (slug: string) =>
   getPublishedTools().find((t) => t.slug === slug);
+
+export const getToolsForToolCategory = (slug: string) => {
+  const tc = getToolCategoryBySlug(slug);
+  if (!tc) return [];
+  const published = getPublishedTools();
+  return tc.toolSlugs
+    .map((ts) => published.find((t) => t.slug === ts))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+};
 
 export const getCategoriesForCountry = (countrySlug: string) => {
   const country = getCountryBySlug(countrySlug);

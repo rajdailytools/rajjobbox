@@ -2,7 +2,9 @@ import {
   getCountryBySlug,
   getPublishedCategories,
   getPublishedCountries,
+  getPublishedToolCategories,
   getPublishedTools,
+  getToolCategoryBySlug,
 } from '../data';
 import { AcademicLevel, ToolCategoryFilter, ToolRecord, ToolTypeFilter } from '../types/content';
 
@@ -16,6 +18,8 @@ export interface SearchSuggestionItem {
   subtitle: string;
   label: string;
   url: string;
+  iconName?: string;
+  countryCode?: string;
   score: number;
 }
 
@@ -23,6 +27,7 @@ export interface ToolSearchFilters {
   query: string;
   countrySlug: string;
   category: string;
+  toolCategorySlug?: string;
   toolType: string;
   qualification: string;
   sortBy: SortOrder;
@@ -132,6 +137,7 @@ export function searchTools(
 ): ToolRecord[] {
   const tools = getPublishedTools();
   const resolvedCountry = filters.countrySlug ? getCountryBySlug(filters.countrySlug)?.slug || filters.countrySlug : '';
+  const selectedToolCat = filters.toolCategorySlug ? getToolCategoryBySlug(filters.toolCategorySlug) : undefined;
   const q = filters.query.trim().toLowerCase();
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
@@ -142,6 +148,10 @@ export function searchTools(
       const supportsCountry =
         tool.countryRelevantSlugs === 'all' || tool.countryRelevantSlugs.includes(resolvedCountry);
       if (!supportsCountry) continue;
+    }
+
+    if (selectedToolCat && !selectedToolCat.toolSlugs.includes(tool.slug)) {
+      continue;
     }
 
     if (filters.category && !tool.searchCategories.includes(filters.category as ToolCategoryFilter)) {
@@ -181,6 +191,7 @@ export function getAutocompleteSuggestions(
   if (!q) return [];
   const tokens = q.split(/\s+/).filter(Boolean);
   const countries = getPublishedCountries();
+  const toolCategories = getPublishedToolCategories();
   const categories = getPublishedCategories();
   const tools = getPublishedTools();
   const results: SearchSuggestionItem[] = [];
@@ -201,7 +212,23 @@ export function getAutocompleteSuggestions(
       url: preferredCountrySlug
         ? `/tool/${tool.slug}?country=${encodeURIComponent(preferredCountrySlug)}`
         : `/tool/${tool.slug}`,
-      score: score + 10,
+      iconName: tool.iconName,
+      score: score + 12,
+    });
+  }
+
+  for (const tc of toolCategories) {
+    const hay = `${tc.name} ${tc.shortName} ${tc.description} ${tc.examTypes.join(' ')}`.toLowerCase();
+    if (!tokens.every((t) => hay.includes(t))) continue;
+    results.push({
+      id: tc.id,
+      type: 'Category',
+      title: tc.name,
+      subtitle: tc.description,
+      label: `Exam Category · ${tc.toolSlugs.length} ${tc.toolSlugs.length === 1 ? 'Tool' : 'Tools'}`,
+      url: `/category/${tc.slug}`,
+      iconName: tc.iconName,
+      score: tc.name.toLowerCase().startsWith(q) ? 46 : 20,
     });
   }
 
@@ -211,10 +238,11 @@ export function getAutocompleteSuggestions(
     results.push({
       id: c.id,
       type: 'Country',
-      title: `${c.displayName || c.name} — Job & Exam Tools`,
+      title: `${c.displayName || c.name} — Exam & Job Tools`,
       subtitle: `${c.region} · ${c.currencyCode} defaults`,
       label: `Country Hub · ${c.name}`,
       url: `/country/${c.slug}`,
+      countryCode: c.code,
       score: c.name.toLowerCase().startsWith(q) ? 55 : 22,
     });
   }
@@ -227,9 +255,10 @@ export function getAutocompleteSuggestions(
       type: 'Category',
       title: cat.name,
       subtitle: cat.shortDescription,
-      label: `Category · ${cat.sector}`,
+      label: `Sector · ${cat.sector}`,
       url: `/category/${cat.slug}`,
-      score: cat.name.toLowerCase().startsWith(q) ? 40 : 14,
+      iconName: cat.iconName,
+      score: cat.name.toLowerCase().startsWith(q) ? 38 : 14,
     });
   }
 

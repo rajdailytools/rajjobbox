@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { getCountryBySlug, getPublishedCountries } from '../data';
+import {
+  getCountryBySlug,
+  getPublishedCountries,
+  getPublishedToolCategories,
+  getToolCategoryBySlug,
+} from '../data';
 import {
   ACADEMIC_LEVEL_OPTIONS,
   getAvailableSearchCategories,
@@ -15,8 +20,10 @@ export function SearchPage({
   initialQuery = '',
   initialCountry = '',
   initialCategory = '',
+  initialToolCategory = '',
   initialToolType = 'All Tools',
   initialQualification = '',
+  initialSort = 'relevant',
   preferredCountry = '',
   onChangePreferredCountry,
   bookmarks,
@@ -26,8 +33,10 @@ export function SearchPage({
   initialQuery?: string;
   initialCountry?: string;
   initialCategory?: string;
+  initialToolCategory?: string;
   initialToolType?: string;
   initialQualification?: string;
+  initialSort?: string;
   preferredCountry?: string;
   onChangePreferredCountry: (slug: string) => void;
   bookmarks: string[];
@@ -35,6 +44,7 @@ export function SearchPage({
   onNavigate: (path: string) => void;
 }) {
   const countries = getPublishedCountries();
+  const toolCategories = getPublishedToolCategories();
   const availableCategories = getAvailableSearchCategories();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(true);
 
@@ -42,24 +52,34 @@ export function SearchPage({
     ? getCountryBySlug(initialCountry)?.slug || ''
     : preferredCountry || '';
 
+  const validSort: SortOrder =
+    initialSort === 'recent' || initialSort === 'alpha' ? initialSort : 'relevant';
+
   const [filters, setFilters] = useState<ToolSearchFilters>({
     query: initialQuery,
     countrySlug: resolvedInitialCountry,
     category: initialCategory,
+    toolCategorySlug: initialToolCategory,
     toolType: initialToolType || 'All Tools',
     qualification: initialQualification,
-    sortBy: 'relevant',
+    sortBy: validSort,
   });
 
   const results = searchTools(filters, preferredCountry);
   const selectedCountry = filters.countrySlug ? getCountryBySlug(filters.countrySlug) : undefined;
+  const selectedToolCat = filters.toolCategorySlug
+    ? getToolCategoryBySlug(filters.toolCategorySlug)
+    : undefined;
 
   const activeFilters: { key: keyof ToolSearchFilters; label: string }[] = [];
   if (filters.countrySlug && selectedCountry) {
     activeFilters.push({ key: 'countrySlug', label: `Country: ${selectedCountry.displayName || selectedCountry.name}` });
   }
+  if (filters.toolCategorySlug && selectedToolCat) {
+    activeFilters.push({ key: 'toolCategorySlug', label: `Category: ${selectedToolCat.name}` });
+  }
   if (filters.category) {
-    activeFilters.push({ key: 'category', label: `Category: ${filters.category}` });
+    activeFilters.push({ key: 'category', label: `Exam Type: ${filters.category}` });
   }
   if (filters.toolType && filters.toolType !== 'All Tools') {
     activeFilters.push({ key: 'toolType', label: `Type: ${filters.toolType}` });
@@ -80,6 +100,7 @@ export function SearchPage({
       query: '',
       countrySlug: '',
       category: '',
+      toolCategorySlug: '',
       toolType: 'All Tools',
       qualification: '',
       sortBy: 'relevant',
@@ -87,59 +108,62 @@ export function SearchPage({
   };
 
   const selectCls =
-    'w-full rounded-xl border border-[#DCE4F2] dark:border-slate-700 bg-white dark:bg-[#0B1020] px-3 py-2.5 text-sm text-[#172554] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#06B6D4]';
+    'w-full rounded-xl border border-[#D9D6FE] dark:border-white/15 bg-white dark:bg-[#0D1238] px-3 py-2.5 text-sm text-[#10133F] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#8B35F5]';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Tool Search' }]} onNavigate={onNavigate} />
 
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-[#101B3D] dark:text-white">
-            Find Job, Exam &amp; Career Tools
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#8B35F5] dark:text-[#20D9F2]">
+            Global Search &amp; Filters
+          </p>
+          <h1 className="mt-1 font-display text-3xl font-extrabold text-[#10133F] dark:text-white">
+            Find Exam, Job &amp; Career Tools
           </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-[#64748B] dark:text-slate-300">
-            Filter all 18 free interactive calculators, converters, planners, and trackers by country, category, tool type, and academic level.
+          <p className="mt-1.5 text-sm sm:text-base text-[#5B6488] dark:text-slate-300">
+            Filter all 18 working calculators, converters, planners, and trackers across 10 countries and 15 categories.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setMobileFiltersOpen((v) => !v)}
-          className="md:hidden inline-flex items-center gap-2 rounded-xl border border-[#DCE4F2] dark:border-slate-700 bg-white dark:bg-[#101B3D] px-4 py-2 text-sm font-semibold text-[#101B3D] dark:text-white cursor-pointer"
+          className="md:hidden inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2836C9] to-[#8B35F5] px-4 py-2 text-sm font-bold text-white cursor-pointer"
         >
-          <SlidersHorizontal className="w-4 h-4 text-[#243B75] dark:text-[#06B6D4]" />
+          <SlidersHorizontal className="w-4 h-4" />
           <span>{mobileFiltersOpen ? 'Hide Filters' : 'Show Filters'}</span>
         </button>
       </div>
 
       {/* Filter Panel */}
-      <div className="rounded-2xl border border-[#DCE4F2] dark:border-slate-800 bg-white dark:bg-[#101B3D] p-5 sm:p-6 mb-8 space-y-4">
+      <div className="rounded-3xl border border-[#D9D6FE] dark:border-white/12 bg-white dark:bg-[#13184A] p-5 sm:p-6 mb-8 space-y-4 shadow-[0_12px_32px_-14px_rgba(40,54,201,0.2)]">
         <div className="relative flex items-center">
-          <Search className="w-5 h-5 text-[#243B75] dark:text-[#06B6D4] absolute left-3.5" aria-hidden="true" />
+          <Search className="w-5 h-5 text-[#8B35F5] dark:text-[#20D9F2] absolute left-4" aria-hidden="true" />
           <input
             type="search"
             value={filters.query}
             onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
-            placeholder="Search job tools, exam calculators, eligibility and career tools..."
+            placeholder="Search exam tools, calculators or categories..."
             aria-label="Filter tools by keyword"
-            className="w-full rounded-xl border border-[#DCE4F2] dark:border-slate-700 bg-[#F4F7FF] dark:bg-[#0B1020] pl-11 pr-10 py-3 text-sm sm:text-base text-[#101B3D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#06B6D4]"
+            className="w-full rounded-full border border-[#D9D6FE] dark:border-white/15 bg-[#F6F4FF] dark:bg-[#0D1238] pl-11 pr-10 py-3 text-sm sm:text-base text-[#10133F] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#8B35F5]"
           />
           {filters.query && (
             <button
               type="button"
               onClick={() => setFilters((f) => ({ ...f, query: '' }))}
               aria-label="Clear search query"
-              className="absolute right-3 p-1 text-slate-400 hover:text-[#101B3D] dark:hover:text-white cursor-pointer"
+              className="absolute right-3.5 p-1 text-slate-400 hover:text-[#10133F] dark:hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        <div className={`${mobileFiltersOpen ? 'grid' : 'hidden md:grid'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3`}>
+        <div className={`${mobileFiltersOpen ? 'grid' : 'hidden md:grid'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3`}>
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-[#5B6488] dark:text-slate-400 mb-1">
               Country
             </label>
             <select
@@ -157,15 +181,33 @@ export function SearchPage({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
-              Category
+            <label className="block text-xs font-bold text-[#5B6488] dark:text-slate-400 mb-1">
+              Tool Category (15)
+            </label>
+            <select
+              value={filters.toolCategorySlug || ''}
+              onChange={(e) => setFilters((f) => ({ ...f, toolCategorySlug: e.target.value }))}
+              className={selectCls}
+            >
+              <option value="">All 15 Categories</option>
+              {toolCategories.map((tc) => (
+                <option key={tc.slug} value={tc.slug}>
+                  {tc.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#5B6488] dark:text-slate-400 mb-1">
+              Exam Type
             </label>
             <select
               value={filters.category}
               onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value }))}
               className={selectCls}
             >
-              <option value="">All Categories</option>
+              <option value="">All Exam Types</option>
               {availableCategories.map((cat) => (
                 <option key={cat} value={cat}>
                   {cat}
@@ -175,7 +217,7 @@ export function SearchPage({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-[#5B6488] dark:text-slate-400 mb-1">
               Tool Type
             </label>
             <select
@@ -192,7 +234,7 @@ export function SearchPage({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-[#5B6488] dark:text-slate-400 mb-1">
               Academic Level
             </label>
             <select
@@ -210,7 +252,7 @@ export function SearchPage({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-[#5B6488] dark:text-slate-400 mb-1">
               Sort By
             </label>
             <select
